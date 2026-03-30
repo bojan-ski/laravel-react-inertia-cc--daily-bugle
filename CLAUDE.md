@@ -1,4 +1,64 @@
 <laravel-boost-guidelines>
+=== .ai/project-rules rules ===
+
+## Context Files
+
+Read the following to get the full context of the project:
+
+- @context/project-overview.md
+- @context/current-feature.md
+
+## AI Interaction
+
+- Be concise and direct
+- Explain non-obvious decisions briefly
+- Ask before large refactors or architectural changes
+- Don't add features not in the project spec
+- Never delete files without clarification
+
+## Workflow
+
+1. **Document** - Document the feature in @context/current-feature.md
+2. **Branch** - Create new branch for feature/fix
+3. **Implement** - Implement the feature/fix
+4. **Test** - Run `php artisan test --compact` and `npm run build`
+5. **Format** - Run `vendor/bin/pint --dirty --format agent`
+6. **Iterate** - Fix issues if needed
+7. **Commit** - Only after build and tests pass
+8. **Merge** - Merge to main
+9. **Delete Branch** - Delete branch after merge
+10. Mark as completed in @context/current-feature.md and add to history
+
+Do NOT commit without permission and until the build and tests pass.
+
+## Branching
+
+Create a new branch for every feature/fix:
+- `feature/short-description`
+- `fix/short-description`
+
+Ask to delete the branch once merged.
+
+## Commits
+
+- Ask before committing (don't auto-commit)
+- Use conventional commit messages (feat:, fix:, chore:, etc.)
+- Keep commits focused (one feature/fix per commit)
+- Never put "Generated With Claude" in commit messages
+
+## When Stuck
+
+- If something isn't working after 2-3 attempts, stop and explain the issue
+- Don't keep trying random fixes
+- Ask for clarification if requirements are unclear
+
+## Code Changes
+
+- Make minimal changes to accomplish the task
+- Don't refactor unrelated code unless asked
+- Don't add "nice to have" features
+- Preserve existing patterns in the codebase
+
 === foundation rules ===
 
 # Laravel Boost Guidelines
@@ -29,6 +89,9 @@ This project has domain-specific skills available. You MUST activate the relevan
 - `laravel-best-practices` — Apply this skill whenever writing, reviewing, or refactoring Laravel PHP code. This includes creating or modifying controllers, models, migrations, form requests, policies, jobs, scheduled commands, service classes, and Eloquent queries. Triggers for N+1 and query performance issues, caching strategies, authorization and security patterns, validation, error handling, queue and job configuration, route definitions, and architectural decisions. Also use for Laravel code reviews and refactoring existing Laravel code to follow best practices. Covers any task involving Laravel backend PHP code patterns.
 - `inertia-react-development` — Develops Inertia.js v3 React client-side applications. Activates when creating React pages, forms, or navigation; using <Link>, <Form>, useForm, useHttp, setLayoutProps, or router; working with deferred props, prefetching, optimistic updates, instant visits, or polling; or when user mentions React with Inertia, React pages, React forms, or React navigation.
 - `tailwindcss-development` — Always invoke when the user's message includes 'tailwind' in any form. Also invoke for: building responsive grid layouts (multi-column card grids, product grids), flex/grid page structures (dashboards with sidebars, fixed topbars, mobile-toggle navs), styling UI components (cards, tables, navbars, pricing sections, forms, inputs, badges), adding dark mode variants, fixing spacing or typography, and Tailwind v3/v4 work. The core use case: writing or fixing Tailwind utility classes in HTML templates (Blade, JSX, Vue). Skip for backend PHP logic, database queries, API routes, JavaScript with no HTML/CSS component, CSS file audits, build tool configuration, and vanilla CSS.
+- `action-classes` — Activate when creating complex standalone operations, import/export tasks, one-off processes, or operations reused across controllers, jobs, and commands. Do NOT activate for everyday CRUD — use service-classes for that.
+- `flash-messages` — Activate when implementing user notifications, success messages, error messages, toast notifications, or flash data display in React pages.
+- `service-classes` — Activate when creating business logic or any operation beyond simple CRUD. Triggers when user mentions services, business logic, complex operations, or when creating features that coordinate multiple models, external APIs, or multi-step processes.
 
 ## Conventions
 
