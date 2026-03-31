@@ -1,28 +1,22 @@
 import { Head } from '@inertiajs/react';
+import GuestLayout from '@/Layouts/GuestLayout';
+import SectionDivider from '@/Components/SectionDivider';
 
-interface HomeProps {
-    appName: string;
-    laravelVersion: string;
-    phpVersion: string;
-}
-
-export default function Home({ appName, laravelVersion, phpVersion }: HomeProps) {
+export default function Home() {
     return (
-        <>
+        <GuestLayout>
             <Head title="Home" />
-            <div className="min-h-screen flex items-center justify-center bg-gray-50">
-                <div className="max-w-lg text-center space-y-4">
-                    <h1 className="text-4xl font-bold text-gray-900">
-                        Welcome to {appName}
-                    </h1>
-                    <p className="text-gray-500">
-                        Laravel {laravelVersion} · PHP {phpVersion} · React 19 · Inertia 3
-                    </p>
-                    <p className="text-sm text-gray-400">
-                        Built from scratch — no starter kits. You own every line.
-                    </p>
-                </div>
+
+            <div className="text-center py-20 px-4">
+                <h1 className="font-serif-display text-4xl font-bold text-ink">
+                    Layout is working
+                </h1>
+                <p className="mt-4 font-serif-body text-ink-light">
+                    The 1930s newspaper theme is ready.
+                </p>
+
+                <SectionDivider className="max-w-xs mx-auto mt-8" />
             </div>
-        </>
+        </GuestLayout>
     );
 }

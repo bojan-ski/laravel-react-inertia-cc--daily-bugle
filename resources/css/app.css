@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Serif+4:wght@400;600&display=swap');
 @import 'tailwindcss';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
@@ -6,6 +7,28 @@
 @source '../**/*.js';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    /* Backgrounds */
+    --color-cream: #f5f0e8;
+    --color-cream-light: #faf7f2;
+    --color-cream-dark: #ebe5d9;
+
+    /* Text */
+    --color-ink: #2c1810;
+    --color-ink-light: #5c4a3a;
+    --color-ink-muted: #8b7b6b;
+
+    /* Accents */
+    --color-masthead: #4a2c1a;
+    --color-rule: #c4b5a0;
+    --color-highlight: #6b3a24;
+
+    /* Status */
+    --color-status-draft: #8b7b6b;
+    --color-status-pending: #b8860b;
+    --color-status-approved: #2d5016;
+    --color-status-rejected: #8b1a1a;
+
+    /* Fonts */
+    --font-serif-display: 'Playfair Display', Georgia, serif;
+    --font-serif-body: 'Source Serif 4', Georgia, serif;
 }
