@@ -25,5 +25,6 @@ Thumbs.db
 .claude
 .ai
 context
-boost.json
 CLAUDE.md
+boost.json
+.mcp.json
