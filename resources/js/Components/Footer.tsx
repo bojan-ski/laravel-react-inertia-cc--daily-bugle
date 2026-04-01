@@ -1,0 +1,110 @@
+import { Link } from '@inertiajs/react';
+import { Newspaper } from 'lucide-react';
+import SectionDivider from '@/Components/SectionDivider';
+
+export default function Footer() {
+    const currentYear = new Date().getFullYear();
+
+    return (
+        <footer className="bg-cream-dark border-t border-rule">
+            <div className="max-w-7xl mx-auto px-4 py-12">
+                {/* Three-column grid */}
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    {/* Column 1 — Brand */}
+                    <div>
+                        <div className="flex items-center gap-2 mb-3">
+                            <Newspaper className="size-5 text-masthead" />
+                            <span className="font-serif-display text-xl font-black text-masthead">
+                                The Daily Bugle
+                            </span>
+                        </div>
+                        <p className="font-serif-body text-ink-light text-sm leading-relaxed">
+                            Serving our community with integrity and dedication since
+                            1930. We believe in the power of informed citizens and the
+                            importance of trustworthy journalism.
+                        </p>
+                        <p className="text-xs uppercase tracking-widest text-ink-muted mt-4">
+                            "Truth Above All"
+                        </p>
+                    </div>
+
+                    {/* Column 2 — Quick Links */}
+                    <div>
+                        <h3 className="text-sm uppercase tracking-widest text-ink font-medium mb-4">
+                            Quick Links
+                        </h3>
+                        <ul className="space-y-2">
+                            <li>
+                                <Link
+                                    href="/articles"
+                                    className="text-ink-light hover:text-ink text-sm transition"
+                                >
+                                    All Articles
+                                </Link>
+                            </li>
+                            <li>
+                                <a
+                                    href="#"
+                                    className="text-ink-light hover:text-ink text-sm transition"
+                                >
+                                    About Us
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    {/* Column 3 — Account */}
+                    <div>
+                        <h3 className="text-sm uppercase tracking-widest text-ink font-medium mb-4">
+                            Account
+                        </h3>
+                        <ul className="space-y-2">
+                            <li>
+                                <Link
+                                    href="/login"
+                                    className="text-ink-light hover:text-ink text-sm transition"
+                                >
+                                    Sign In
+                                </Link>
+                            </li>
+                            <li>
+                                <Link
+                                    href="/register"
+                                    className="text-ink-light hover:text-ink text-sm transition"
+                                >
+                                    Create Account
+                                </Link>
+                            </li>
+                            <li>
+                                <Link
+                                    href="/bookmarks"
+                                    className="text-ink-light hover:text-ink text-sm transition"
+                                >
+                                    My Bookmarks
+                                </Link>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                {/* Diamond divider */}
+                <SectionDivider className="my-8" />
+
+                {/* Copyright bar */}
+                <div className="flex flex-col md:flex-row items-center justify-between gap-2 text-xs uppercase tracking-widest text-ink-muted">
+                    <span>
+                        &copy; {currentYear} The Daily Bugle. All Rights Reserved.
+                    </span>
+                    <div className="flex items-center gap-6">
+                        <a href="#" className="hover:text-ink transition">
+                            Privacy Policy
+                        </a>
+                        <a href="#" className="hover:text-ink transition">
+                            Terms of Service
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    );
+}

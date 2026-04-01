@@ -1,5 +1,6 @@
 import { type ReactNode } from 'react';
 import Navbar from '@/Components/Navbar';
+import Footer from '@/Components/Footer';
 
 interface GuestLayoutProps {
     children: ReactNode;
@@ -14,9 +15,7 @@ export default function GuestLayout({ children }: GuestLayoutProps) {
                 {children}
             </main>
 
-            <footer className="border-t border-rule py-4 text-center font-serif-body text-ink-muted">
-                Footer
-            </footer>
+            <Footer />
         </div>
     );
 }
