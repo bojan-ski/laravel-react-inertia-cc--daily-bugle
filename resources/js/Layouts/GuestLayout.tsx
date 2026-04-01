@@ -1,4 +1,5 @@
 import { type ReactNode } from 'react';
+import Navbar from '@/Components/Navbar';
 
 interface GuestLayoutProps {
     children: ReactNode;
@@ -7,9 +8,7 @@ interface GuestLayoutProps {
 export default function GuestLayout({ children }: GuestLayoutProps) {
     return (
         <div className="min-h-screen bg-cream flex flex-col">
-            <header className="border-b border-rule py-4 text-center font-serif-display text-ink">
-                Navbar
-            </header>
+            <Navbar />
 
             <main className="flex-1">
                 {children}
