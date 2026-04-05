@@ -1,16 +1,31 @@
-# Current Feature
+# Current Feature: Auth Phase 2 — Login, Register & Logout
 
 ## Status
 
-Not Started
+In Progress
 
 ## Goals
 
-<!-- Define goals here -->
+- AuthLayout component for centered auth pages (no navbar/footer, just a card on cream background)
+- Login page with email/password, suspended user blocking, role-based redirect after login
+- Register page with name/email/password/confirmation, creates reader accounts only
+- Logout via POST with session invalidation
+- Form requests for validation (LoginRequest, RegisterRequest)
+- Auth routes with guest middleware on login/register, auth middleware on logout
+- Share auth user + flash data via HandleInertiaRequests middleware
+- Update Navbar to show user name + sign out when authenticated
+- PHPUnit tests for login (9 tests) and registration (8 tests)
 
 ## Notes
 
-<!-- Additional context here -->
+- Suspended check must happen BEFORE Auth::attempt() to prevent logging in suspended users
+- Use Inertia v3 `<Form>` component for auth forms
+- Password must be hashed with Hash::make() when creating user
+- Do NOT share full User model in Inertia shared props — pick specific safe fields
+- Forgot/reset password link will 404 for now (Phase 3)
+- Author/admin redirect destinations will 404 until those features are built
+- Auth pages use AuthLayout (not GuestLayout) — minimal centered card, no navbar/footer
+- Spec file: context/features/06-auth-phase-2-spec.md
 
 ## History
 

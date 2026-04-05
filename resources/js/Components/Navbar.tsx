@@ -1,11 +1,30 @@
 import { useState } from 'react';
-import { Link } from '@inertiajs/react';
-import { Menu, X, Bookmark, User } from 'lucide-react';
+import { Link, usePage, router } from '@inertiajs/react';
+import { Menu, X, Bookmark, User, LogOut } from 'lucide-react';
+
+interface AuthUser {
+    id: number;
+    name: string;
+    email: string;
+    role: string;
+}
+
+interface SharedProps {
+    auth: {
+        user: AuthUser | null;
+    };
+    [key: string]: unknown;
+}
 
 export default function Navbar() {
     const [ isOpen, setIsOpen ] = useState(false);
+    const { auth } = usePage<SharedProps>().props;
 
     const closeMenu = () => setIsOpen(false);
+
+    const handleLogout = () => {
+        router.post('/logout');
+    };
 
     return (
         <nav className="bg-cream-light border-b border-rule">
@@ -50,13 +69,28 @@ export default function Navbar() {
                             <Bookmark className="size-4" />
                             Bookmarks
                         </Link>
-                        <Link
-                            href="/login"
-                            className="flex items-center gap-1.5 border border-ink text-ink text-sm uppercase tracking-wide px-4 py-1.5 hover:bg-ink hover:text-cream-light transition"
-                        >
-                            <User className="size-4" />
-                            Sign In
-                        </Link>
+                        {auth.user ? (
+                            <div className="flex items-center gap-4">
+                                <span className="text-sm uppercase tracking-wide text-ink">
+                                    {auth.user.name}
+                                </span>
+                                <button
+                                    onClick={handleLogout}
+                                    className="flex items-center gap-1.5 border border-ink text-ink text-sm uppercase tracking-wide px-4 py-1.5 hover:bg-ink hover:text-cream-light transition"
+                                >
+                                    <LogOut className="size-4" />
+                                    Sign Out
+                                </button>
+                            </div>
+                        ) : (
+                            <Link
+                                href="/login"
+                                className="flex items-center gap-1.5 border border-ink text-ink text-sm uppercase tracking-wide px-4 py-1.5 hover:bg-ink hover:text-cream-light transition"
+                            >
+                                <User className="size-4" />
+                                Sign In
+                            </Link>
+                        )}
                     </div>
                 </div>
 
@@ -112,14 +146,29 @@ export default function Navbar() {
                             <Bookmark className="size-4" />
                             Bookmarks
                         </Link>
-                        <Link
-                            href="/login"
-                            onClick={closeMenu}
-                            className="flex items-center gap-1.5 border border-ink text-ink text-sm uppercase tracking-wide px-4 py-1.5 hover:bg-ink hover:text-cream-light transition w-fit"
-                        >
-                            <User className="size-4" />
-                            Sign In
-                        </Link>
+                        {auth.user ? (
+                            <>
+                                <span className="text-sm uppercase tracking-wide text-ink">
+                                    {auth.user.name}
+                                </span>
+                                <button
+                                    onClick={() => { handleLogout(); closeMenu(); }}
+                                    className="flex items-center gap-1.5 border border-ink text-ink text-sm uppercase tracking-wide px-4 py-1.5 hover:bg-ink hover:text-cream-light transition w-fit"
+                                >
+                                    <LogOut className="size-4" />
+                                    Sign Out
+                                </button>
+                            </>
+                        ) : (
+                            <Link
+                                href="/login"
+                                onClick={closeMenu}
+                                className="flex items-center gap-1.5 border border-ink text-ink text-sm uppercase tracking-wide px-4 py-1.5 hover:bg-ink hover:text-cream-light transition w-fit"
+                            >
+                                <User className="size-4" />
+                                Sign In
+                            </Link>
+                        )}
                     </div>
                 </div>
             )}
