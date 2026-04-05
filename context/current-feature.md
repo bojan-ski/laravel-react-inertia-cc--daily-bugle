@@ -1,16 +1,28 @@
-# Current Feature
+# Current Feature: Auth Phase 3 — Forgot & Reset Password
 
 ## Status
 
-Not Started
+In Progress
 
 ## Goals
 
-<!-- Define goals here -->
+- Forgot password page with email input that sends a reset link via Laravel's Password broker
+- Reset password page with token, email, password, and confirmation fields
+- Success feedback after requesting reset and after resetting password
+- "Forgot your password?" link on login page
+- Generic success messages to prevent email enumeration
+- Both pages use AuthLayout with newspaper aesthetic
+- PHPUnit tests covering happy paths, failure paths, and edge cases
 
 ## Notes
 
-<!-- Additional context here -->
+- Uses Laravel's built-in password reset system (`Password::sendResetLink()`, `Password::reset()`)
+- Password reset token comes from URL path, email from query string — both passed as Inertia props
+- Email field on reset page should be pre-filled and readonly
+- Uses `password_reset_tokens` table (already exists from default Laravel migration)
+- Development: `log` mail driver — check `storage/logs/laravel.log` for reset emails
+- No custom email template — Laravel's default reset notification is fine for now
+- Use `search-docs` to verify Laravel 13 Password broker API before implementing
 
 ## History
 
