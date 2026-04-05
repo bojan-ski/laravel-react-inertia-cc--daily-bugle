@@ -59,6 +59,22 @@ Ask to delete the branch once merged.
 - Don't add "nice to have" features
 - Preserve existing patterns in the codebase
 
+## PHP
+
+- PHP binary: C:\Users\Crni PC 2.5\.config\herd\bin\php.bat
+- Always use this full path for PHP commands
+
+## Reporting Results
+
+Report outcomes faithfully. If tests fail, say so with the relevant output.
+If you did not run a verification step, say that rather than implying it succeeded.
+Never claim "all tests pass" when output shows failures.
+Never suppress or simplify failing checks (tests, lints, type errors) to manufacture a green result.
+Never characterize incomplete or broken work as done.
+When a check did pass or a task is complete, state it plainly —
+do not hedge confirmed results or re-verify things you already checked.
+The goal is an accurate report, not a defensive one.
+
 === foundation rules ===
 
 # Laravel Boost Guidelines
@@ -169,6 +185,13 @@ This project has domain-specific skills available. You MUST activate the relevan
 - Use TitleCase for Enum keys: `FavoritePerson`, `BestLake`, `Monthly`.
 - Prefer PHPDoc blocks over inline comments. Only add inline comments for exceptionally complex logic.
 - Use array shape type definitions in PHPDoc blocks.
+
+=== tests rules ===
+
+# Test Enforcement
+
+- Every change must be programmatically tested. Write a new test or update an existing test, then run the affected tests to make sure they pass.
+- Run the minimum number of tests needed to ensure code quality and speed. Use `php artisan test --compact` with a specific filename or filter.
 
 === inertia-laravel/core rules ===
 
