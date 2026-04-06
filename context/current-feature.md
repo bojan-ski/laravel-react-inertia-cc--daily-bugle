@@ -1,30 +1,16 @@
-# Current Feature: Article Model & Migration
+# Current Feature
 
 ## Status
 
-In Progress
+Not Started
 
 ## Goals
 
-- Create ArticleStatus enum (draft, pending, approved, rejected)
-- Create articles migration with proper indexes and foreign key
-- Create Article model with relationships, casts, scopes, and helpers
-- Add articles() hasMany relationship to User model
-- Create ArticleFactory with status states (draft, pending, approved, rejected)
-- Create ArticleSeeder with 25 dummy articles (20 approved, 3 draft, 2 pending)
-- Replace hardcoded dummy data on Home page with real database query
-- Handle empty state in LatestHeadlines component
-- Write PHPUnit tests for model relationships, scopes, and helpers
+<!-- Define goals here -->
 
 ## Notes
 
-- No controllers or pages — just the data layer and home page integration
-- Factory default creates approved articles with published_at set so seeded articles appear
-- author() relationship named "author" not "user" — explicit foreign key needed
-- Compound index on ['status', 'published_at'] for the published articles query
-- cascadeOnDelete on user_id — deleting an author deletes their articles
-- Route closure for home page is temporary — moves to a controller later
-- Featured image is nullable and not used yet (Feature 23)
+<!-- Additional context here -->
 
 ## History
 
@@ -35,3 +21,4 @@ In Progress
 - **Auth Phase 1** (2026-04-01) — Backend foundation: UserRole/UserStatus enums, migration adding role and status columns, User model helpers and enum casts, EnsureUserHasRole middleware with suspended user logout, factory states, AdminSeeder, PHPUnit tests (22 passing).
 - **Auth Phase 2** (2026-04-05) — Login, register, logout with Inertia React pages. AuthLayout, LoginController (suspended blocking, role-based redirect), RegisterController (reader-only), form requests, Navbar auth state, HandleInertiaRequests shared auth/flash data. 17 new PHPUnit tests (39 total passing).
 - **Auth Phase 3** (2026-04-05) — Forgot and reset password with Inertia React pages. ForgotPasswordController with generic success message (no email enumeration), ResetPasswordController with token validation via Laravel Password broker, AuthLayout-styled pages, login page link. 12 new PHPUnit tests (51 total passing).
+- **Article Model & Migration** (2026-04-06) — ArticleStatus enum, articles migration with compound index, Article model with author() relationship, published/byStatus/byAuthor scopes, status helpers, ArticleFactory with 4 states, ArticleSeeder with 25 articles, home page queries real data. 16 new PHPUnit tests (67 total passing).
