@@ -1,16 +1,30 @@
-# Current Feature
+# Current Feature: Article Model & Migration
 
 ## Status
 
-Not Started
+In Progress
 
 ## Goals
 
-<!-- Define goals here -->
+- Create ArticleStatus enum (draft, pending, approved, rejected)
+- Create articles migration with proper indexes and foreign key
+- Create Article model with relationships, casts, scopes, and helpers
+- Add articles() hasMany relationship to User model
+- Create ArticleFactory with status states (draft, pending, approved, rejected)
+- Create ArticleSeeder with 25 dummy articles (20 approved, 3 draft, 2 pending)
+- Replace hardcoded dummy data on Home page with real database query
+- Handle empty state in LatestHeadlines component
+- Write PHPUnit tests for model relationships, scopes, and helpers
 
 ## Notes
 
-<!-- Additional context here -->
+- No controllers or pages — just the data layer and home page integration
+- Factory default creates approved articles with published_at set so seeded articles appear
+- author() relationship named "author" not "user" — explicit foreign key needed
+- Compound index on ['status', 'published_at'] for the published articles query
+- cascadeOnDelete on user_id — deleting an author deletes their articles
+- Route closure for home page is temporary — moves to a controller later
+- Featured image is nullable and not used yet (Feature 23)
 
 ## History
 

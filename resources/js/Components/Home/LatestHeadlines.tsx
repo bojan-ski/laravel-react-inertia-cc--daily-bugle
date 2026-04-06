@@ -33,11 +33,17 @@ export default function LatestHeadlines({ articles }: LatestHeadlinesProps) {
                 </div>
 
                 {/* Article grid */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-10">
-                    {articles.map((article) => (
-                        <ArticleCard key={article.slug} {...article} />
-                    ))}
-                </div>
+                {articles.length > 0 ? (
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-10">
+                        {articles.map((article) => (
+                            <ArticleCard key={article.slug} {...article} />
+                        ))}
+                    </div>
+                ) : (
+                    <p className="text-center text-ink-muted mt-10">
+                        No articles published yet.
+                    </p>
+                )}
 
                 {/* View all button */}
                 <div className="mt-10 text-center">
