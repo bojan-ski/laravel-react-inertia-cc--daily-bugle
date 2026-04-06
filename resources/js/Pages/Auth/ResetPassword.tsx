@@ -1,17 +1,6 @@
 import { Head, Form } from '@inertiajs/react';
 import AuthLayout from '@/Layouts/AuthLayout';
-
-interface ResetPasswordProps {
-    token: string;
-    email: string;
-}
-
-interface ResetPasswordForm {
-    token: string;
-    email: string;
-    password: string;
-    password_confirmation: string;
-}
+import type { ResetPasswordProps, ResetPasswordForm } from '@/types/auth';
 
 export default function ResetPassword({ token, email }: ResetPasswordProps) {
     return (

@@ -1,14 +1,7 @@
 import { User, Calendar } from 'lucide-react';
+import type { Article } from '@/types/article';
 
-interface ArticleCardProps {
-    title: string;
-    excerpt: string;
-    author: string;
-    date: string;
-    slug: string;
-}
-
-export default function ArticleCard({ title, excerpt, author, date }: ArticleCardProps) {
+export default function ArticleCard({ title, excerpt, author, date }: Article) {
     return (
         <div className="bg-cream-light border border-rule p-6 hover:border-ink-muted transition">
             <h3 className="font-serif-display text-xl font-bold text-ink leading-snug">

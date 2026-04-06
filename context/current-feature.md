@@ -1,16 +1,30 @@
-# Current Feature
+# Current Feature: Articles Listing Page
 
 ## Status
 
-Not Started
+In Progress
 
 ## Goals
 
-<!-- Define goals here -->
+- Articles page at `/articles` showing all published articles in a card grid
+- 12 articles per page with pagination controls (prev/next + page numbers)
+- Search input filtering by title (debounced 300ms)
+- Sort dropdown: newest first (default) / oldest first
+- Search and sort preserve each other via URL query parameters
+- Empty state when no results match
+- Reusable Pagination component matching newspaper aesthetic
+- ArticleController with index method (search, sort, paginate)
+- PHPUnit tests covering all listing scenarios
 
 ## Notes
 
-<!-- Additional context here -->
+- Reuse existing ArticleCard component from home page
+- Use `router.get()` with `preserveState: true, replace: true` for search/sort
+- `withQueryString()` on paginator to preserve params across pages
+- ArticleCard not clickable yet (that's spec 10)
+- Search uses LIKE — case-insensitive in SQLite, fine for MVP
+- Files to create: ArticleController, Articles/Index.tsx, Pagination.tsx, ArticleListingTest.php
+- Files to modify: routes/web.php
 
 ## History
 

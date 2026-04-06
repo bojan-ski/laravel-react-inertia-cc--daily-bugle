@@ -1,20 +1,7 @@
 import { useState } from 'react';
 import { Link, usePage, router } from '@inertiajs/react';
 import { Menu, X, Bookmark, User, LogOut } from 'lucide-react';
-
-interface AuthUser {
-    id: number;
-    name: string;
-    email: string;
-    role: string;
-}
-
-interface SharedProps {
-    auth: {
-        user: AuthUser | null;
-    };
-    [key: string]: unknown;
-}
+import type { SharedProps } from '@/types/shared';
 
 export default function Navbar() {
     const [ isOpen, setIsOpen ] = useState(false);

@@ -1,10 +1,6 @@
 import { Head, Link, Form } from '@inertiajs/react';
 import AuthLayout from '@/Layouts/AuthLayout';
-
-interface LoginForm {
-    email: string;
-    password: string;
-}
+import type { LoginForm } from '@/types/auth';
 
 export default function Login() {
     return (

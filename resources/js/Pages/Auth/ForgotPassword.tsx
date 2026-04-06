@@ -1,16 +1,7 @@
 import { Head, Link, Form, usePage } from '@inertiajs/react';
 import AuthLayout from '@/Layouts/AuthLayout';
-
-interface ForgotPasswordForm {
-    email: string;
-}
-
-interface SharedProps {
-    flash: {
-        success: string | null;
-        error: string | null;
-    };
-}
+import type { ForgotPasswordForm } from '@/types/auth';
+import type { SharedProps } from '@/types/shared';
 
 export default function ForgotPassword() {
     const { flash } = usePage<SharedProps>().props;

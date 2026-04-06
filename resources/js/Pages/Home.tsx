@@ -2,14 +2,7 @@ import { Head } from '@inertiajs/react';
 import GuestLayout from '@/Layouts/GuestLayout';
 import HeroSection from '@/Components/Home/HeroSection';
 import LatestHeadlines from '@/Components/Home/LatestHeadlines';
-
-interface Article {
-    title: string;
-    excerpt: string;
-    author: string;
-    date: string;
-    slug: string;
-}
+import type { Article } from '@/types/article';
 
 interface HomeProps {
     latestArticles: Article[];

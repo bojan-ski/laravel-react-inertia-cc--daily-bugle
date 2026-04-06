@@ -1,29 +1,15 @@
 <?php
 
+use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\ResetPasswordController;
-use App\Models\Article;
+use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Route;
-use Inertia\Inertia;
 
-Route::get('/', function () {
-    return Inertia::render('Home', [
-        'latestArticles' => Article::published()
-            ->with('author:id,name')
-            ->latest('published_at')
-            ->take(6)
-            ->get()
-            ->map(fn (Article $article) => [
-                'title' => $article->title,
-                'excerpt' => $article->excerpt,
-                'author' => $article->author->name,
-                'date' => $article->published_at->format('F j, Y'),
-                'slug' => $article->slug,
-            ]),
-    ]);
-})->name('home');
+Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/articles', [ArticleController::class, 'index'])->name('articles.index');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [LoginController::class, 'show'])->name('login');

@@ -1,14 +1,7 @@
 import { Link } from '@inertiajs/react';
 import { ArrowRight } from 'lucide-react';
-import ArticleCard from '@/Components/Home/ArticleCard';
-
-interface Article {
-    title: string;
-    excerpt: string;
-    author: string;
-    date: string;
-    slug: string;
-}
+import ArticleCard from '@/Components/Articles/ArticleCard';
+import type { Article } from '@/types/article';
 
 interface LatestHeadlinesProps {
     articles: Article[];
