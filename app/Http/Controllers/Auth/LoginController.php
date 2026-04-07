@@ -38,7 +38,7 @@ class LoginController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect($this->redirectPath(Auth::user()->role));
+        return redirect()->intended($this->defaultRedirectPath($request->user()));
     }
 
     public function destroy(Request $request): RedirectResponse
@@ -51,9 +51,9 @@ class LoginController extends Controller
         return redirect('/');
     }
 
-    private function redirectPath(UserRole $role): string
+    private function defaultRedirectPath(User $user): string
     {
-        return match ($role) {
+        return match ($user->role) {
             UserRole::Author => '/author/articles',
             UserRole::Admin => '/admin',
             default => '/',

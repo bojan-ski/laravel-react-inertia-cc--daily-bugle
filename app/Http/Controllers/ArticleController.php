@@ -6,6 +6,7 @@ use App\Http\Requests\Article\ArticleIndexRequest;
 use App\Models\Article;
 use Inertia\Inertia;
 use Inertia\Response;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 class ArticleController extends Controller
 {
@@ -37,6 +38,26 @@ class ArticleController extends Controller
             'filters' => [
                 'search' => $search !== '' ? $search : null,
                 'sort' => $sort,
+            ],
+        ]);
+    }
+
+    public function show(Article $article): Response
+    {
+        if (! $article->isPublished()) {
+            throw new NotFoundHttpException;
+        }
+
+        $article->load('author:id,name');
+
+        return Inertia::render('Articles/Show', [
+            'article' => [
+                'title' => $article->title,
+                'body' => $article->body,
+                'excerpt' => $article->excerpt,
+                'author' => $article->author->name,
+                'date' => $article->published_at->format('F j, Y'),
+                'slug' => $article->slug,
             ],
         ]);
     }

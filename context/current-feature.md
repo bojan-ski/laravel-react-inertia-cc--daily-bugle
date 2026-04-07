@@ -1,16 +1,28 @@
-# Current Feature
+# Current Feature: Single Article Page
 
 ## Status
 
-Not Started
+In Progress
 
 ## Goals
 
-<!-- Define goals here -->
+- Single article page at `/articles/{slug}` (auth-gated, only published articles)
+- Full article body rendered from markdown using `react-markdown`
+- Author name and published date displayed with newspaper styling
+- Back link to articles listing
+- ArticleCard title becomes clickable link to single article page
+- Guests clicking a card title are redirected to login, then back to the article via `redirect()->intended()`
+- LoginController updated to use `redirect()->intended()` with role-based fallback
+- PHPUnit tests covering access control, 404 for non-published articles, and redirect-after-login
 
 ## Notes
 
-<!-- Additional context here -->
+- Bookmark button is NOT part of this feature (spec 11)
+- Route model binding via `{article:slug}` — no `getRouteKeyName()` needed
+- Only the title in ArticleCard is linked, not the entire card (future bookmark button needs separate click target)
+- Markdown body styled with newspaper-aesthetic typography (serif fonts, generous line height)
+- New files: `Pages/Articles/Show.tsx`, `tests/Feature/Article/ArticleShowTest.php`
+- Modified files: `ArticleController.php`, `web.php`, `ArticleCard.tsx`, `LoginController.php`
 
 ## History
 

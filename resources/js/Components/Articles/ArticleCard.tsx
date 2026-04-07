@@ -1,11 +1,14 @@
+import { Link } from '@inertiajs/react';
 import { User, Calendar } from 'lucide-react';
 import type { Article } from '@/types/article';
 
-export default function ArticleCard({ title, excerpt, author, date }: Article) {
+export default function ArticleCard({ title, excerpt, author, date, slug }: Article) {
     return (
         <div className="bg-cream-light border border-rule p-6 hover:border-ink-muted transition">
             <h3 className="font-serif-display text-xl font-bold text-ink leading-snug">
-                {title}
+                <Link href={`/articles/${slug}`} className="hover:text-highlight transition">
+                    {title}
+                </Link>
             </h3>
 
             <p className="font-serif-body text-ink-light text-sm leading-relaxed mt-3 line-clamp-3">
