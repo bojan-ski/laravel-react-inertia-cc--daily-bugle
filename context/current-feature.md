@@ -1,27 +1,12 @@
-# Current Feature: Bookmarks
+# Current Feature
 
 ## Status
 
-In Progress
+Not Started
 
 ## Goals
 
-- Bookmark model and migration (user_id + article_id, unique constraint)
-- Toggle bookmark endpoint (POST /articles/{article}/bookmark)
-- Bookmark button on single article page (filled/outline state)
-- Bookmarks page at `/bookmarks` listing saved articles with ArticleCard grid
-- Remove bookmark from bookmarks page
-- Auth-gated (any authenticated user)
-- Navbar BOOKMARKS link visible only when authenticated
-- PHPUnit tests (toggle, auth gating, own bookmarks only, unpublished exclusion)
-
 ## Notes
-
-- No pagination on bookmarks page (MVP)
-- Bookmark toggle is POST + redirect back with preserveScroll
-- Bookmarks page uses published() scope to exclude un-published articles
-- Unique constraint prevents duplicates; toggle checks existence then creates/deletes
-- Empty state with BookmarkX icon when no bookmarks
 
 ## History
 
@@ -35,3 +20,4 @@ In Progress
 - **Article Model & Migration** (2026-04-06) — ArticleStatus enum, articles migration with compound index, Article model with author() relationship, published/byStatus/byAuthor scopes, status helpers, ArticleFactory with 4 states, ArticleSeeder with 25 articles, home page queries real data. 16 new PHPUnit tests (67 total passing).
 - **Articles Listing Page** (2026-04-06) — ArticleController with validated search/sort via ArticleIndexRequest, HomeController extracted from route closure, Articles/Index page with debounced search and sort dropdown, reusable Pagination component in Components/Articles/, shared TypeScript types (article, auth, pagination, shared), ArticleCard moved to Components/Articles/. 11 new PHPUnit tests (78 total passing).
 - **Single Article Page** (2026-04-07) — Auth-gated `/articles/{slug}` route with ArticleController show method, Articles/Show.tsx page with react-markdown rendering, ArticleCard title linked to article, LoginController uses redirect()->intended() with role-based fallback, ArticleDetail TypeScript type. 8 new PHPUnit tests (86 total passing).
+- **Bookmarks** (2026-04-07) — Bookmark model with unique user_id+article_id constraint, toggle endpoint (POST /articles/{slug}/bookmark), bookmark button on article show page, Bookmarks/Index page with ArticleCard grid and empty state, auth-gated navbar BOOKMARKS link, FlashMessage component added to GuestLayout and AuthLayout. 10 new PHPUnit tests (96 total passing).
