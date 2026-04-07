@@ -1,28 +1,12 @@
-# Current Feature: Author Dashboard
+# Current Feature
 
 ## Status
 
-In Progress
+Not Started
 
 ## Goals
 
-- AuthorLayout with sidebar navigation (My Articles + Write New) wrapping inside GuestLayout
-- StatusBadge reusable component for article statuses (draft, pending, approved, rejected)
-- Author/ArticleController with index action showing author's own articles
-- Author Articles Index page at `/author/articles` with table-like list, status badges, empty state
-- Routes protected by `role:author` middleware
-- Rejected articles display rejection reason
-- Mobile responsive (sidebar becomes horizontal nav)
-- PHPUnit tests (access control, data scoping, sorting, empty state, rejection reason)
-
 ## Notes
-
-- Controller in `App\Http\Controllers\Author\` namespace
-- "Write New" sidebar link → `/author/articles/create` (will 404 until spec 13)
-- Article title links → `#` for now (edit page comes in spec 14)
-- StatusBadge will be reused in admin pages later
-- No create/edit/delete — those are specs 13, 14, 15
-- No pagination needed initially
 
 ## History
 
@@ -37,3 +21,4 @@ In Progress
 - **Articles Listing Page** (2026-04-06) — ArticleController with validated search/sort via ArticleIndexRequest, HomeController extracted from route closure, Articles/Index page with debounced search and sort dropdown, reusable Pagination component in Components/Articles/, shared TypeScript types (article, auth, pagination, shared), ArticleCard moved to Components/Articles/. 11 new PHPUnit tests (78 total passing).
 - **Single Article Page** (2026-04-07) — Auth-gated `/articles/{slug}` route with ArticleController show method, Articles/Show.tsx page with react-markdown rendering, ArticleCard title linked to article, LoginController uses redirect()->intended() with role-based fallback, ArticleDetail TypeScript type. 8 new PHPUnit tests (86 total passing).
 - **Bookmarks** (2026-04-07) — Bookmark model with unique user_id+article_id constraint, toggle endpoint (POST /articles/{slug}/bookmark), bookmark button on article show page, Bookmarks/Index page with ArticleCard grid and empty state, auth-gated navbar BOOKMARKS link, FlashMessage component added to GuestLayout and AuthLayout. 10 new PHPUnit tests (96 total passing).
+- **Author Dashboard** (2026-04-07) — AuthorLayout with sidebar navigation (My Articles, Write New), StatusBadge reusable component, Author/ArticleController index action, Author/Articles/Index page with table-like article list, status badges, rejection reasons, empty state. Protected by role:author middleware. 9 new PHPUnit tests (105 total passing).
