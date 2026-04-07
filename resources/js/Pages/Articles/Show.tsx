@@ -1,5 +1,5 @@
-import { Link } from '@inertiajs/react';
-import { ArrowLeft, User, Calendar } from 'lucide-react';
+import { Link, router } from '@inertiajs/react';
+import { ArrowLeft, User, Calendar, Bookmark, BookmarkCheck } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import GuestLayout from '@/Layouts/GuestLayout';
 import SectionDivider from '@/Components/SectionDivider';
@@ -7,9 +7,10 @@ import type { ArticleDetail } from '@/types/article';
 
 interface ArticleShowProps {
     article: ArticleDetail;
+    isBookmarked: boolean;
 }
 
-export default function Show({ article }: ArticleShowProps) {
+export default function Show({ article, isBookmarked }: ArticleShowProps) {
     return (
         <GuestLayout>
             <article className="max-w-3xl mx-auto px-4 py-12">
@@ -37,6 +38,27 @@ export default function Show({ article }: ArticleShowProps) {
                         <Calendar className="size-3.5" />
                         {article.date}
                     </span>
+                    <span>·</span>
+                    <button
+                        onClick={() => router.post(`/articles/${article.slug}/bookmark`, {}, { preserveScroll: true })}
+                        className={`flex items-center gap-1.5 transition ${
+                            isBookmarked
+                                ? 'text-highlight'
+                                : 'text-ink-muted hover:text-ink'
+                        }`}
+                    >
+                        {isBookmarked ? (
+                            <>
+                                <BookmarkCheck className="size-3.5" />
+                                Bookmarked
+                            </>
+                        ) : (
+                            <>
+                                <Bookmark className="size-3.5" />
+                                Bookmark
+                            </>
+                        )}
+                    </button>
                 </div>
 
                 <div className="border-t border-rule my-8" />

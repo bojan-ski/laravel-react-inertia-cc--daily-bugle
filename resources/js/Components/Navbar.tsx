@@ -49,13 +49,15 @@ export default function Navbar() {
 
                     {/* Right links */}
                     <div className="flex items-center gap-6">
-                        <Link
-                            href="/bookmarks"
-                            className="flex items-center gap-1.5 text-sm uppercase tracking-widest text-ink-light hover:text-ink transition"
-                        >
-                            <Bookmark className="size-4" />
-                            Bookmarks
-                        </Link>
+                        {auth.user && (
+                            <Link
+                                href="/bookmarks"
+                                className="flex items-center gap-1.5 text-sm uppercase tracking-widest text-ink-light hover:text-ink transition"
+                            >
+                                <Bookmark className="size-4" />
+                                Bookmarks
+                            </Link>
+                        )}
                         {auth.user ? (
                             <div className="flex items-center gap-4">
                                 <span className="text-sm uppercase tracking-wide text-ink">
@@ -125,14 +127,16 @@ export default function Navbar() {
                         >
                             About
                         </Link>
-                        <Link
-                            href="/bookmarks"
-                            onClick={closeMenu}
-                            className="flex items-center gap-1.5 text-sm uppercase tracking-widest text-ink-light hover:text-ink transition"
-                        >
-                            <Bookmark className="size-4" />
-                            Bookmarks
-                        </Link>
+                        {auth.user && (
+                            <Link
+                                href="/bookmarks"
+                                onClick={closeMenu}
+                                className="flex items-center gap-1.5 text-sm uppercase tracking-widest text-ink-light hover:text-ink transition"
+                            >
+                                <Bookmark className="size-4" />
+                                Bookmarks
+                            </Link>
+                        )}
                         {auth.user ? (
                             <>
                                 <span className="text-sm uppercase tracking-wide text-ink">

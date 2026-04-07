@@ -59,6 +59,7 @@ class ArticleController extends Controller
                 'date' => $article->published_at->format('F j, Y'),
                 'slug' => $article->slug,
             ],
+            'isBookmarked' => auth()->check() ? auth()->user()->hasBookmarked($article) : false,
         ]);
     }
 }

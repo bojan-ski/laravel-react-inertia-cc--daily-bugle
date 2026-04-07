@@ -1,16 +1,27 @@
-# Current Feature
+# Current Feature: Bookmarks
 
 ## Status
 
-Not Started
+In Progress
 
 ## Goals
 
-<!-- Define goals here -->
+- Bookmark model and migration (user_id + article_id, unique constraint)
+- Toggle bookmark endpoint (POST /articles/{article}/bookmark)
+- Bookmark button on single article page (filled/outline state)
+- Bookmarks page at `/bookmarks` listing saved articles with ArticleCard grid
+- Remove bookmark from bookmarks page
+- Auth-gated (any authenticated user)
+- Navbar BOOKMARKS link visible only when authenticated
+- PHPUnit tests (toggle, auth gating, own bookmarks only, unpublished exclusion)
 
 ## Notes
 
-<!-- Additional context here -->
+- No pagination on bookmarks page (MVP)
+- Bookmark toggle is POST + redirect back with preserveScroll
+- Bookmarks page uses published() scope to exclude un-published articles
+- Unique constraint prevents duplicates; toggle checks existence then creates/deletes
+- Empty state with BookmarkX icon when no bookmarks
 
 ## History
 
