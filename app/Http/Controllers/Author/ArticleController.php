@@ -4,9 +4,12 @@ namespace App\Http\Controllers\Author;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Author\StoreArticleRequest;
+use App\Http\Requests\Author\UpdateArticleRequest;
+use App\Models\Article;
 use App\Services\ArticleService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -49,6 +52,39 @@ class ArticleController extends Controller
         $message = $submitForApproval
             ? 'Article submitted for approval.'
             : 'Article saved as draft.';
+
+        return redirect()->route('author.articles.index')->with('success', $message);
+    }
+
+    public function edit(Article $article): Response
+    {
+        Gate::authorize('update', $article);
+
+        return Inertia::render('Author/Articles/Edit', [
+            'article' => [
+                'id' => $article->id,
+                'title' => $article->title,
+                'slug' => $article->slug,
+                'excerpt' => $article->excerpt,
+                'body' => $article->body,
+                'status' => $article->status->value,
+                'rejectionReason' => $article->rejection_reason,
+            ],
+        ]);
+    }
+
+    public function update(UpdateArticleRequest $request, Article $article, ArticleService $service): RedirectResponse
+    {
+        Gate::authorize('update', $article);
+
+        $validated = $request->validated();
+        $resubmit = (bool) ($validated['resubmit'] ?? false);
+
+        $service->update($article, $validated, $resubmit);
+
+        $message = $resubmit && $article->status->value === 'pending'
+            ? 'Article resubmitted for approval.'
+            : 'Article updated.';
 
         return redirect()->route('author.articles.index')->with('success', $message);
     }

@@ -46,7 +46,7 @@ export default function Index({ articles }: AuthorArticlesProps) {
                             <div className="flex items-start justify-between gap-4">
                                 <div className="min-w-0 flex-1">
                                     <Link
-                                        href="#"
+                                        href={`/author/articles/${article.id}/edit`}
                                         className="font-serif-display text-lg font-bold text-ink hover:text-highlight transition"
                                     >
                                         {article.title}

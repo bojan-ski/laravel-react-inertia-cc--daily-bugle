@@ -1,12 +1,29 @@
-# Current Feature
+# Current Feature: Edit Article
 
 ## Status
 
-Not Started
+In Progress
 
 ## Goals
 
+- Edit article page at `/author/articles/{article}/edit` with pre-filled form
+- ArticlePolicy for authorization (authors can only edit their own articles)
+- ArticleService `update()` method with slug regeneration and resubmit logic
+- UpdateArticleRequest validation
+- Resubmit rejected articles (status → pending, rejection_reason cleared)
+- Status-aware button logic (draft/pending/approved/rejected each show different buttons)
+- Rejection reason display box for rejected articles
+- Author dashboard titles link to edit page
+- PHPUnit tests (11 tests covering auth, authorization, CRUD, resubmit, validation)
+
 ## Notes
+
+- Uses existing MarkdownEditor component and AuthorLayout from Create Article
+- Slug regeneration must exclude current article from uniqueness check
+- Approved/pending articles keep their status when edited
+- Resubmit flag only works when status is `rejected`
+- Delete is a separate spec (15), featured image is spec 23
+- Policy will be reused in spec 15 (delete) and admin specs
 
 ## History
 

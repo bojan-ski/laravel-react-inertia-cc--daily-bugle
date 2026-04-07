@@ -22,13 +22,33 @@ class ArticleService
         ]);
     }
 
-    private function generateUniqueSlug(string $title): string
+    public function update(Article $article, array $data, bool $resubmit = false): Article
+    {
+        $article->title = $data['title'];
+        $article->excerpt = $data['excerpt'] ?? null;
+        $article->body = $data['body'];
+
+        if ($article->isDirty('title')) {
+            $article->slug = $this->generateUniqueSlug($data['title'], $article->id);
+        }
+
+        if ($resubmit && $article->isRejected()) {
+            $article->status = ArticleStatus::Pending;
+            $article->rejection_reason = null;
+        }
+
+        $article->save();
+
+        return $article;
+    }
+
+    private function generateUniqueSlug(string $title, ?int $excludeId = null): string
     {
         $baseSlug = Str::slug($title);
         $slug = $baseSlug;
         $counter = 1;
 
-        while (Article::where('slug', $slug)->exists()) {
+        while (Article::where('slug', $slug)->when($excludeId, fn ($q) => $q->where('id', '!=', $excludeId))->exists()) {
             $slug = $baseSlug.'-'.++$counter;
         }
 
