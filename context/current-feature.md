@@ -1,29 +1,12 @@
-# Current Feature: Create Article
+# Current Feature
 
 ## Status
 
-In Progress
+Not Started
 
 ## Goals
 
-- Create article page at `/author/articles/create` with title, excerpt, body (markdown editor)
-- ArticleService with slug generation (handles duplicates with numeric suffix)
-- StoreArticleRequest for form validation
-- "Save as Draft" (status: draft) and "Submit for Approval" (status: pending) buttons
-- Author/ArticleController create() and store() methods
-- MarkdownEditor component (try @uiw/react-md-editor, fallback to textarea + react-markdown preview)
-- Update AuthorLayout "Write New" sidebar link to point to create page
-- PHPUnit tests for feature (CreateArticleTest) and unit (ArticleServiceTest)
-
 ## Notes
-
-- Slug auto-generated server-side from title via `Str::slug()`, with `-2`, `-3` suffix for duplicates
-- Use `useForm` hook (not `<Form>` component) — markdown editor needs controlled state
-- `submit_for_approval` is a boolean flag on the form, not a separate endpoint
-- No featured image upload in this spec (that's spec 23)
-- No edit or delete — those are specs 14 and 15
-- `published_at` stays null until admin approves (spec 17)
-- Service class follows pattern from `.ai/skills/service-classes/SKILL.md`
 
 ## History
 
@@ -39,3 +22,4 @@ In Progress
 - **Single Article Page** (2026-04-07) — Auth-gated `/articles/{slug}` route with ArticleController show method, Articles/Show.tsx page with react-markdown rendering, ArticleCard title linked to article, LoginController uses redirect()->intended() with role-based fallback, ArticleDetail TypeScript type. 8 new PHPUnit tests (86 total passing).
 - **Bookmarks** (2026-04-07) — Bookmark model with unique user_id+article_id constraint, toggle endpoint (POST /articles/{slug}/bookmark), bookmark button on article show page, Bookmarks/Index page with ArticleCard grid and empty state, auth-gated navbar BOOKMARKS link, FlashMessage component added to GuestLayout and AuthLayout. 10 new PHPUnit tests (96 total passing).
 - **Author Dashboard** (2026-04-07) — AuthorLayout with sidebar navigation (My Articles, Write New), StatusBadge reusable component, Author/ArticleController index action, Author/Articles/Index page with table-like article list, status badges, rejection reasons, empty state. Protected by role:author middleware. 9 new PHPUnit tests (105 total passing).
+- **Create Article** (2026-04-07) — ArticleService with unique slug generation, StoreArticleRequest validation, Author/ArticleController create/store methods, MarkdownEditor component with write/preview toggle (textarea + react-markdown), Create.tsx page with useForm and draft/submit workflow. 22 new PHPUnit tests (127 total passing).
