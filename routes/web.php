@@ -23,6 +23,8 @@ Route::middleware('auth')->group(function () {
 
 Route::middleware(['auth', 'role:author'])->prefix('author')->name('author.')->group(function () {
     Route::get('/articles', [AuthorArticleController::class, 'index'])->name('articles.index');
+    Route::get('/articles/create', [AuthorArticleController::class, 'create'])->name('articles.create');
+    Route::post('/articles', [AuthorArticleController::class, 'store'])->name('articles.store');
 });
 
 Route::middleware('guest')->group(function () {

@@ -1,12 +1,29 @@
-# Current Feature
+# Current Feature: Create Article
 
 ## Status
 
-Not Started
+In Progress
 
 ## Goals
 
+- Create article page at `/author/articles/create` with title, excerpt, body (markdown editor)
+- ArticleService with slug generation (handles duplicates with numeric suffix)
+- StoreArticleRequest for form validation
+- "Save as Draft" (status: draft) and "Submit for Approval" (status: pending) buttons
+- Author/ArticleController create() and store() methods
+- MarkdownEditor component (try @uiw/react-md-editor, fallback to textarea + react-markdown preview)
+- Update AuthorLayout "Write New" sidebar link to point to create page
+- PHPUnit tests for feature (CreateArticleTest) and unit (ArticleServiceTest)
+
 ## Notes
+
+- Slug auto-generated server-side from title via `Str::slug()`, with `-2`, `-3` suffix for duplicates
+- Use `useForm` hook (not `<Form>` component) — markdown editor needs controlled state
+- `submit_for_approval` is a boolean flag on the form, not a separate endpoint
+- No featured image upload in this spec (that's spec 23)
+- No edit or delete — those are specs 14 and 15
+- `published_at` stays null until admin approves (spec 17)
+- Service class follows pattern from `.ai/skills/service-classes/SKILL.md`
 
 ## History
 

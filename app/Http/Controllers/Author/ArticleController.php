@@ -3,6 +3,9 @@
 namespace App\Http\Controllers\Author;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Author\StoreArticleRequest;
+use App\Services\ArticleService;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -29,5 +32,24 @@ class ArticleController extends Controller
         return Inertia::render('Author/Articles/Index', [
             'articles' => $articles,
         ]);
+    }
+
+    public function create(): Response
+    {
+        return Inertia::render('Author/Articles/Create');
+    }
+
+    public function store(StoreArticleRequest $request, ArticleService $service): RedirectResponse
+    {
+        $validated = $request->validated();
+        $submitForApproval = (bool) ($validated['submit_for_approval'] ?? false);
+
+        $service->create($request->user(), $validated, $submitForApproval);
+
+        $message = $submitForApproval
+            ? 'Article submitted for approval.'
+            : 'Article saved as draft.';
+
+        return redirect()->route('author.articles.index')->with('success', $message);
     }
 }
