@@ -14,3 +14,14 @@ export interface ArticleDetail {
     date: string;
     slug: string;
 }
+
+export interface AuthorArticle {
+    id: number;
+    title: string;
+    slug: string;
+    status: 'draft' | 'pending' | 'approved' | 'rejected';
+    excerpt: string | null;
+    rejectionReason: string | null;
+    publishedAt: string | null;
+    createdAt: string;
+}

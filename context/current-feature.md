@@ -1,12 +1,28 @@
-# Current Feature
+# Current Feature: Author Dashboard
 
 ## Status
 
-Not Started
+In Progress
 
 ## Goals
 
+- AuthorLayout with sidebar navigation (My Articles + Write New) wrapping inside GuestLayout
+- StatusBadge reusable component for article statuses (draft, pending, approved, rejected)
+- Author/ArticleController with index action showing author's own articles
+- Author Articles Index page at `/author/articles` with table-like list, status badges, empty state
+- Routes protected by `role:author` middleware
+- Rejected articles display rejection reason
+- Mobile responsive (sidebar becomes horizontal nav)
+- PHPUnit tests (access control, data scoping, sorting, empty state, rejection reason)
+
 ## Notes
+
+- Controller in `App\Http\Controllers\Author\` namespace
+- "Write New" sidebar link → `/author/articles/create` (will 404 until spec 13)
+- Article title links → `#` for now (edit page comes in spec 14)
+- StatusBadge will be reused in admin pages later
+- No create/edit/delete — those are specs 13, 14, 15
+- No pagination needed initially
 
 ## History
 
