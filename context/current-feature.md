@@ -1,29 +1,12 @@
-# Current Feature: Edit Article
+# Current Feature
 
 ## Status
 
-In Progress
+Not Started
 
 ## Goals
 
-- Edit article page at `/author/articles/{article}/edit` with pre-filled form
-- ArticlePolicy for authorization (authors can only edit their own articles)
-- ArticleService `update()` method with slug regeneration and resubmit logic
-- UpdateArticleRequest validation
-- Resubmit rejected articles (status → pending, rejection_reason cleared)
-- Status-aware button logic (draft/pending/approved/rejected each show different buttons)
-- Rejection reason display box for rejected articles
-- Author dashboard titles link to edit page
-- PHPUnit tests (11 tests covering auth, authorization, CRUD, resubmit, validation)
-
 ## Notes
-
-- Uses existing MarkdownEditor component and AuthorLayout from Create Article
-- Slug regeneration must exclude current article from uniqueness check
-- Approved/pending articles keep their status when edited
-- Resubmit flag only works when status is `rejected`
-- Delete is a separate spec (15), featured image is spec 23
-- Policy will be reused in spec 15 (delete) and admin specs
 
 ## History
 
@@ -40,3 +23,4 @@ In Progress
 - **Bookmarks** (2026-04-07) — Bookmark model with unique user_id+article_id constraint, toggle endpoint (POST /articles/{slug}/bookmark), bookmark button on article show page, Bookmarks/Index page with ArticleCard grid and empty state, auth-gated navbar BOOKMARKS link, FlashMessage component added to GuestLayout and AuthLayout. 10 new PHPUnit tests (96 total passing).
 - **Author Dashboard** (2026-04-07) — AuthorLayout with sidebar navigation (My Articles, Write New), StatusBadge reusable component, Author/ArticleController index action, Author/Articles/Index page with table-like article list, status badges, rejection reasons, empty state. Protected by role:author middleware. 9 new PHPUnit tests (105 total passing).
 - **Create Article** (2026-04-07) — ArticleService with unique slug generation, StoreArticleRequest validation, Author/ArticleController create/store methods, MarkdownEditor component with write/preview toggle (textarea + react-markdown), Create.tsx page with useForm and draft/submit workflow. 22 new PHPUnit tests (127 total passing).
+- **Edit Article** (2026-04-07) — ArticlePolicy with update/delete authorization, ArticleService update() with slug regeneration and resubmit logic, UpdateArticleRequest validation, Edit.tsx page with status-aware buttons (draft/rejected show save+submit, pending/approved show update), rejection reason display, author dashboard titles linked to edit page. 13 new PHPUnit tests (140 total passing).
