@@ -1,28 +1,16 @@
-# Current Feature: Single Article Page
+# Current Feature
 
 ## Status
 
-In Progress
+Not Started
 
 ## Goals
 
-- Single article page at `/articles/{slug}` (auth-gated, only published articles)
-- Full article body rendered from markdown using `react-markdown`
-- Author name and published date displayed with newspaper styling
-- Back link to articles listing
-- ArticleCard title becomes clickable link to single article page
-- Guests clicking a card title are redirected to login, then back to the article via `redirect()->intended()`
-- LoginController updated to use `redirect()->intended()` with role-based fallback
-- PHPUnit tests covering access control, 404 for non-published articles, and redirect-after-login
+<!-- Define goals here -->
 
 ## Notes
 
-- Bookmark button is NOT part of this feature (spec 11)
-- Route model binding via `{article:slug}` — no `getRouteKeyName()` needed
-- Only the title in ArticleCard is linked, not the entire card (future bookmark button needs separate click target)
-- Markdown body styled with newspaper-aesthetic typography (serif fonts, generous line height)
-- New files: `Pages/Articles/Show.tsx`, `tests/Feature/Article/ArticleShowTest.php`
-- Modified files: `ArticleController.php`, `web.php`, `ArticleCard.tsx`, `LoginController.php`
+<!-- Additional context here -->
 
 ## History
 
@@ -35,3 +23,4 @@ In Progress
 - **Auth Phase 3** (2026-04-05) — Forgot and reset password with Inertia React pages. ForgotPasswordController with generic success message (no email enumeration), ResetPasswordController with token validation via Laravel Password broker, AuthLayout-styled pages, login page link. 12 new PHPUnit tests (51 total passing).
 - **Article Model & Migration** (2026-04-06) — ArticleStatus enum, articles migration with compound index, Article model with author() relationship, published/byStatus/byAuthor scopes, status helpers, ArticleFactory with 4 states, ArticleSeeder with 25 articles, home page queries real data. 16 new PHPUnit tests (67 total passing).
 - **Articles Listing Page** (2026-04-06) — ArticleController with validated search/sort via ArticleIndexRequest, HomeController extracted from route closure, Articles/Index page with debounced search and sort dropdown, reusable Pagination component in Components/Articles/, shared TypeScript types (article, auth, pagination, shared), ArticleCard moved to Components/Articles/. 11 new PHPUnit tests (78 total passing).
+- **Single Article Page** (2026-04-07) — Auth-gated `/articles/{slug}` route with ArticleController show method, Articles/Show.tsx page with react-markdown rendering, ArticleCard title linked to article, LoginController uses redirect()->intended() with role-based fallback, ArticleDetail TypeScript type. 8 new PHPUnit tests (86 total passing).
