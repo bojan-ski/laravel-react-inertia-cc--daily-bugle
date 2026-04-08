@@ -1,12 +1,28 @@
-# Current Feature
+# Current Feature — Approve & Reject Articles
 
 ## Status
 
-Not Started
+In Progress
 
 ## Goals
 
+- Pending articles page at `/admin/articles/pending` listing all pending articles
+- Approve button sets status to approved and published_at to now
+- Reject button opens dialog requiring a reason, sets status to rejected
+- ArticleService gets approve() and reject() methods
+- Admin/ArticleController with pending, approve, reject actions
+- RejectArticleDialog component with textarea for reason
+- PHPUnit tests covering all happy/failure/edge cases
+
 ## Notes
+
+- Admins do NOT edit articles — only approve or reject
+- Approve/reject endpoints must verify article is currently pending
+- Approve sets published_at (makes article publicly visible via published scope)
+- Reject clears published_at and stores rejection_reason
+- Admin route group already has role:admin middleware from Admin Dashboard feature
+- No email notification to author on approve/reject in this spec
+- Uses existing AdminLayout, ArticleService, ArticleStatus enum
 
 ## History
 

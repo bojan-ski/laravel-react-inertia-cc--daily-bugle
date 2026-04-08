@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services;
+namespace App\Services\Author;
 
 use App\Enums\ArticleStatus;
 use App\Models\Article;

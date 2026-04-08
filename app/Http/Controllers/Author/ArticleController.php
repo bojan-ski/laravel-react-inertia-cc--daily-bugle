@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Author\StoreArticleRequest;
 use App\Http\Requests\Author\UpdateArticleRequest;
 use App\Models\Article;
-use App\Services\ArticleService;
+use App\Services\Author\ArticleService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
