@@ -138,11 +138,29 @@ class EditArticleTest extends TestCase
         ]);
 
         $response->assertRedirect('/author/articles');
-        $response->assertSessionHas('success', 'Article resubmitted for approval.');
+        $response->assertSessionHas('success', 'Article submitted for approval.');
 
         $article->refresh();
         $this->assertEquals('pending', $article->status->value);
         $this->assertNull($article->rejection_reason);
+    }
+
+    public function test_draft_article_can_be_submitted_for_approval(): void
+    {
+        $author = User::factory()->author()->create();
+        $article = Article::factory()->draft()->create(['user_id' => $author->id]);
+
+        $response = $this->actingAs($author)->put("/author/articles/{$article->id}", [
+            'title' => 'Submitted Draft',
+            'body' => 'Body content.',
+            'resubmit' => true,
+        ]);
+
+        $response->assertRedirect('/author/articles');
+        $response->assertSessionHas('success', 'Article submitted for approval.');
+
+        $article->refresh();
+        $this->assertEquals('pending', $article->status->value);
     }
 
     public function test_resubmit_flag_ignored_for_non_rejected_article(): void

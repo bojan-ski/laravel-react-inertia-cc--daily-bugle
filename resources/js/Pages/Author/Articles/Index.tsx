@@ -1,7 +1,9 @@
-import { Link } from '@inertiajs/react';
-import { FileText, Calendar } from 'lucide-react';
+import { useState } from 'react';
+import { Link, router } from '@inertiajs/react';
+import { FileText, Calendar, Trash2 } from 'lucide-react';
 import AuthorLayout from '@/Layouts/AuthorLayout';
 import StatusBadge from '@/Components/StatusBadge';
+import ConfirmDialog from '@/Components/Article/ConfirmDialog';
 import type { AuthorArticle } from '@/types/article';
 
 interface AuthorArticlesProps {
@@ -9,6 +11,19 @@ interface AuthorArticlesProps {
 }
 
 export default function Index({ articles }: AuthorArticlesProps) {
+    const [deletingArticle, setDeletingArticle] = useState<AuthorArticle | null>(null);
+    const [processing, setProcessing] = useState(false);
+
+    function handleDelete() {
+        if (!deletingArticle) return;
+
+        setProcessing(true);
+        router.delete(`/author/articles/${deletingArticle.id}`, {
+            onSuccess: () => setDeletingArticle(null),
+            onFinish: () => setProcessing(false),
+        });
+    }
+
     return (
         <AuthorLayout>
             {/* Section header */}
@@ -77,14 +92,31 @@ export default function Index({ articles }: AuthorArticlesProps) {
                                     </div>
                                 </div>
 
-                                <div className="shrink-0">
+                                <div className="shrink-0 flex items-center gap-3">
                                     <StatusBadge status={article.status} />
+                                    <button
+                                        type="button"
+                                        onClick={() => setDeletingArticle(article)}
+                                        className="text-ink-muted hover:text-status-rejected transition"
+                                        title="Delete article"
+                                    >
+                                        <Trash2 className="size-4" />
+                                    </button>
                                 </div>
                             </div>
                         </div>
                     ))}
                 </div>
             )}
+            <ConfirmDialog
+                open={deletingArticle !== null}
+                onClose={() => setDeletingArticle(null)}
+                onConfirm={handleDelete}
+                title="Delete Article"
+                message={`Are you sure you want to delete "${deletingArticle?.title}"? This action cannot be undone.`}
+                confirmLabel="DELETE"
+                processing={processing}
+            />
         </AuthorLayout>
     );
 }

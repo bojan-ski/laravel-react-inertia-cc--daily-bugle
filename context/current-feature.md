@@ -1,12 +1,27 @@
-# Current Feature
+# Current Feature: Delete Article
 
 ## Status
 
-Not Started
+In Progress
 
 ## Goals
 
+- Delete button on author dashboard article rows with Trash2 icon
+- Reusable ConfirmDialog component with modal overlay (newspaper style)
+- ArticleService `delete()` method for deletion logic
+- Author/ArticleController `destroy()` method with policy authorization
+- DELETE route at `/author/articles/{article}`
+- Only the article's author can delete (ArticlePolicy)
+- Bookmarks cascade-deleted via foreign key constraint
+- PHPUnit tests covering authorization, cascade, redirect, and flash message
+
 ## Notes
+
+- ConfirmDialog will be reused in admin specs (suspend/delete author)
+- Soft deletes NOT used — permanent deletion
+- ArticlePolicy `delete()` method already exists from Edit Article spec
+- Use `router.delete()` for Inertia delete requests
+- Close dialog on success via `onSuccess` callback
 
 ## History
 

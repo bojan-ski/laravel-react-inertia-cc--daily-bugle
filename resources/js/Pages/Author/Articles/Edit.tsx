@@ -1,17 +1,10 @@
 import { Head, useForm } from '@inertiajs/react';
 import AuthorLayout from '@/Layouts/AuthorLayout';
-import MarkdownEditor from '@/Components/MarkdownEditor';
+import MarkdownEditor from '@/Components/Article/MarkdownEditor';
+import type { EditArticle } from '@/types/article';
 
 interface EditArticleProps {
-    article: {
-        id: number;
-        title: string;
-        slug: string;
-        excerpt: string | null;
-        body: string;
-        status: 'draft' | 'pending' | 'approved' | 'rejected';
-        rejectionReason: string | null;
-    };
+    article: EditArticle;
 }
 
 export default function Edit({ article }: EditArticleProps) {
@@ -62,7 +55,7 @@ export default function Edit({ article }: EditArticleProps) {
                         type="text"
                         value={data.title}
                         onChange={(e) => setData('title', e.target.value)}
-                        className="bg-cream border border-rule text-ink px-4 py-2.5 w-full text-sm focus:border-ink-muted focus:outline-none font-serif text-lg"
+                        className="bg-cream border border-rule text-ink px-4 py-2.5 w-full focus:border-ink-muted focus:outline-none font-serif text-lg"
                         placeholder="Article title..."
                         autoFocus
                     />

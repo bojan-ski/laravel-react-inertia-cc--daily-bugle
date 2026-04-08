@@ -1,6 +1,6 @@
 import { Head, useForm } from '@inertiajs/react';
 import AuthorLayout from '@/Layouts/AuthorLayout';
-import MarkdownEditor from '@/Components/MarkdownEditor';
+import MarkdownEditor from '@/Components/Article/MarkdownEditor';
 
 export default function Create() {
     const { data, setData, post, processing, errors } = useForm({
@@ -37,7 +37,7 @@ export default function Create() {
                         type="text"
                         value={data.title}
                         onChange={(e) => setData('title', e.target.value)}
-                        className="bg-cream border border-rule text-ink px-4 py-2.5 w-full text-sm focus:border-ink-muted focus:outline-none font-serif text-lg"
+                        className="bg-cream border border-rule text-ink px-4 py-2.5 w-full focus:border-ink-muted focus:outline-none font-serif text-lg"
                         placeholder="Article title..."
                         autoFocus
                     />

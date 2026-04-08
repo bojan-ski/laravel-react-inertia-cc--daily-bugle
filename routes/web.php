@@ -27,6 +27,7 @@ Route::middleware(['auth', 'role:author'])->prefix('author')->name('author.')->g
     Route::post('/articles', [AuthorArticleController::class, 'store'])->name('articles.store');
     Route::get('/articles/{article}/edit', [AuthorArticleController::class, 'edit'])->name('articles.edit');
     Route::put('/articles/{article}', [AuthorArticleController::class, 'update'])->name('articles.update');
+    Route::delete('/articles/{article}', [AuthorArticleController::class, 'destroy'])->name('articles.destroy');
 });
 
 Route::middleware('guest')->group(function () {

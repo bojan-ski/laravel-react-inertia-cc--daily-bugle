@@ -15,11 +15,23 @@ export interface ArticleDetail {
     slug: string;
 }
 
+export type ArticleStatus = 'draft' | 'pending' | 'approved' | 'rejected';
+
+export interface EditArticle {
+    id: number;
+    title: string;
+    slug: string;
+    excerpt: string | null;
+    body: string;
+    status: ArticleStatus;
+    rejectionReason: string | null;
+}
+
 export interface AuthorArticle {
     id: number;
     title: string;
     slug: string;
-    status: 'draft' | 'pending' | 'approved' | 'rejected';
+    status: ArticleStatus;
     excerpt: string | null;
     rejectionReason: string | null;
     publishedAt: string | null;

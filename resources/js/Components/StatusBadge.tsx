@@ -1,5 +1,7 @@
+import type { ArticleStatus } from '@/types/article';
+
 interface StatusBadgeProps {
-    status: 'draft' | 'pending' | 'approved' | 'rejected';
+    status: ArticleStatus;
 }
 
 const statusStyles: Record<StatusBadgeProps['status'], string> = {

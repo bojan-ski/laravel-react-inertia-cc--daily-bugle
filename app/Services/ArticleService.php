@@ -32,7 +32,7 @@ class ArticleService
             $article->slug = $this->generateUniqueSlug($data['title'], $article->id);
         }
 
-        if ($resubmit && $article->isRejected()) {
+        if ($resubmit && ($article->isDraft() || $article->isRejected())) {
             $article->status = ArticleStatus::Pending;
             $article->rejection_reason = null;
         }
@@ -40,6 +40,11 @@ class ArticleService
         $article->save();
 
         return $article;
+    }
+
+    public function delete(Article $article): void
+    {
+        $article->delete();
     }
 
     private function generateUniqueSlug(string $title, ?int $excludeId = null): string

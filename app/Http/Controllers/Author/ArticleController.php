@@ -83,9 +83,18 @@ class ArticleController extends Controller
         $service->update($article, $validated, $resubmit);
 
         $message = $resubmit && $article->status->value === 'pending'
-            ? 'Article resubmitted for approval.'
+            ? 'Article submitted for approval.'
             : 'Article updated.';
 
         return redirect()->route('author.articles.index')->with('success', $message);
+    }
+
+    public function destroy(Article $article, ArticleService $service): RedirectResponse
+    {
+        Gate::authorize('delete', $article);
+
+        $service->delete($article);
+
+        return redirect()->route('author.articles.index')->with('success', 'Article deleted.');
     }
 }
