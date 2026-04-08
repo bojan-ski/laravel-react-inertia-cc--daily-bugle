@@ -1,26 +1,12 @@
-# Current Feature: Delete Author Account
+# Current Feature
 
 ## Status
 
-In Progress
+Not Started
 
 ## Goals
 
-- Delete button on author list rows with confirmation dialog (strong warning including article count)
-- AuthorDeletedMail sent BEFORE deletion (synchronous, not queued)
-- Cascade deletes articles and bookmarks via foreign key constraints
-- Role guard: only author accounts can be deleted through this endpoint
-- Flash message and redirect to authors list after deletion
-- PHPUnit tests covering happy path, cascade, authorization, and email
-
 ## Notes
-
-- Hard delete, not soft delete — permanent removal
-- Must capture author name/email before calling delete (model gone after)
-- Send email BEFORE delete so email address still exists
-- Reuse ConfirmDialog component from spec 15
-- Cascade: articles have cascadeOnDelete on user_id (spec 08), bookmarks on both user_id and article_id (spec 11)
-- router.delete() for Inertia delete request
 
 ## History
 
@@ -43,3 +29,4 @@ In Progress
 - **Approve & Reject Articles** (2026-04-08) — Admin/ArticleController with pending/approve/reject actions, Admin/ArticleService (approve, reject) and Author/ArticleService (create, update, delete) split from monolithic service, Pending.tsx page with approve/reject buttons and empty state, RejectArticleDialog modal with required reason textarea, PendingArticle type, 3 admin routes. 14 new PHPUnit tests (169 total passing).
 - **Create Author Account** (2026-04-08) — Admin/AuthorController with index/create/store, CreateAuthorAccount action class (generates password + sends email), AuthorCredentialsMail mailable with markdown template, CreateAuthorRequest validation, Authors/Index.tsx and Authors/Create.tsx pages, StatusBadge extended with active/suspended variants, form interfaces extracted to types/form.ts. 14 new PHPUnit tests (183 total passing).
 - **Suspend Author Account** (2026-04-08) — Admin/AuthorController suspend/unsuspend methods with role and status guards, AuthorSuspendedMail mailable with markdown template, suspend/unsuspend routes, Authors/Index.tsx with suspend button (ConfirmDialog) and unsuspend button (direct action), ShieldOff/ShieldCheck icons. 14 new PHPUnit tests (197 total passing).
+- **Delete Author Account** (2026-04-08) — Admin/AuthorController destroy method with role guard, AuthorDeletedMail sent before deletion, cascade deletes articles and bookmarks via FK constraints, Trash2 delete button with ConfirmDialog on Authors/Index.tsx, DELETE route. 11 new PHPUnit tests (208 total passing).
