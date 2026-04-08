@@ -6,6 +6,17 @@ export interface PendingArticle {
     createdAt: string;
 }
 
+export type UserStatus = 'active' | 'suspended';
+
+export interface Author {
+    id: number;
+    name: string;
+    email: string;
+    status: UserStatus;
+    createdAt: string;
+    articlesCount: number;
+}
+
 export interface DashboardStats {
     totalArticles: number;
     pendingApproval: number;

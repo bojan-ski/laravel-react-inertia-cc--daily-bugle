@@ -1,6 +1,6 @@
 import { Head, Link, Form } from '@inertiajs/react';
 import AuthLayout from '@/Layouts/AuthLayout';
-import type { RegisterForm } from '@/types/auth';
+import type { RegisterForm } from '@/types/form';
 
 export default function Register() {
     return (

@@ -1,7 +1,8 @@
 import type { ArticleStatus } from '@/types/article';
+import type { UserStatus } from '@/types/admin';
 
 interface StatusBadgeProps {
-    status: ArticleStatus;
+    status: ArticleStatus | UserStatus;
 }
 
 const statusStyles: Record<StatusBadgeProps['status'], string> = {
@@ -9,6 +10,8 @@ const statusStyles: Record<StatusBadgeProps['status'], string> = {
     pending: 'bg-amber-50 text-status-pending',
     approved: 'bg-green-50 text-status-approved',
     rejected: 'bg-red-50 text-status-rejected',
+    active: 'bg-green-50 text-status-approved',
+    suspended: 'bg-red-50 text-status-rejected',
 };
 
 const statusLabels: Record<StatusBadgeProps['status'], string> = {
@@ -16,6 +19,8 @@ const statusLabels: Record<StatusBadgeProps['status'], string> = {
     pending: 'PENDING',
     approved: 'APPROVED',
     rejected: 'REJECTED',
+    active: 'ACTIVE',
+    suspended: 'SUSPENDED',
 };
 
 export default function StatusBadge({ status }: StatusBadgeProps) {

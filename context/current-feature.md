@@ -1,12 +1,29 @@
-# Current Feature
+# Current Feature: Create Author Account
 
 ## Status
 
-Not Started
+In Progress
 
 ## Goals
 
+- Admin can view author management page (`/admin/authors`) listing all authors with status and article count
+- Admin can create author accounts via form (name + email only)
+- Random password generated server-side with `Str::random(16)`
+- Credentials emailed to new author via `AuthorCredentialsMail` mailable
+- Action class pattern (`CreateAuthorAccount`) for the creation logic
+- `StatusBadge` extended with `active`/`suspended` variants
+- Create author form page with info text about auto-generated password
+- Empty state for authors list
+- PHPUnit tests covering happy paths, validation, authorization, and email sending
+
 ## Notes
+
+- Password never exposed to admin — only emailed to the author
+- Use `Mail::to()->send()` (not queued) so admin gets immediate confirmation
+- Dev mail driver is `log` — check `storage/logs/laravel.log`
+- `withCount('articles')` for efficient counting on index page
+- Suspend/delete buttons NOT in this spec (specs 19-20) — leave space but don't implement
+- Action class (not service) because this is a standalone operation with side effects (email)
 
 ## History
 

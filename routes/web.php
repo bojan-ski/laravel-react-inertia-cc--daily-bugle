@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\ArticleController as AdminArticleController;
+use App\Http\Controllers\Admin\AuthorController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
@@ -37,6 +38,9 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::get('/articles/pending', [AdminArticleController::class, 'pending'])->name('articles.pending');
     Route::post('/articles/{article}/approve', [AdminArticleController::class, 'approve'])->name('articles.approve');
     Route::post('/articles/{article}/reject', [AdminArticleController::class, 'reject'])->name('articles.reject');
+    Route::get('/authors', [AuthorController::class, 'index'])->name('authors.index');
+    Route::get('/authors/create', [AuthorController::class, 'create'])->name('authors.create');
+    Route::post('/authors', [AuthorController::class, 'store'])->name('authors.store');
 });
 
 Route::middleware('guest')->group(function () {
