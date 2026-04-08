@@ -1,27 +1,12 @@
-# Current Feature: Suspend Author Account
+# Current Feature
 
 ## Status
 
-In Progress
+Not Started
 
 ## Goals
 
-- Suspend button on author list rows (for active authors) with confirmation dialog
-- Unsuspend button (for suspended authors) — direct action, no confirmation
-- Notification email sent on suspension (AuthorSuspendedMail with markdown template)
-- No email on unsuspend (just a flash message)
-- Controller methods: suspend() and unsuspend() on Admin\AuthorController
-- Routes: POST /admin/authors/{author}/suspend and /unsuspend
-- PHPUnit tests covering all happy paths, failure paths, and edge cases
-
 ## Notes
-
-- EnsureUserHasRole middleware from Auth Phase 1 already blocks suspended users at login
-- Reuse ConfirmDialog component from spec 15 (Components/Article/ConfirmDialog)
-- Verify user being suspended has role "author" — don't allow suspending admins/readers
-- preserveScroll: true on unsuspend so the list doesn't jump
-- Suspended authors' existing published articles stay published
-- No "suspension reason" field — keep it simple for MVP
 
 ## History
 
@@ -43,3 +28,4 @@ In Progress
 - **Admin Dashboard** (2026-04-08) — AdminLayout with sidebar navigation, StatCard reusable component, Admin/DashboardController with 2-query conditional aggregation for article/user stats, Dashboard page with stat cards grid (pending highlighted+clickable), admin route group with role:admin middleware, DashboardStats type. 7 new PHPUnit tests (155 total passing).
 - **Approve & Reject Articles** (2026-04-08) — Admin/ArticleController with pending/approve/reject actions, Admin/ArticleService (approve, reject) and Author/ArticleService (create, update, delete) split from monolithic service, Pending.tsx page with approve/reject buttons and empty state, RejectArticleDialog modal with required reason textarea, PendingArticle type, 3 admin routes. 14 new PHPUnit tests (169 total passing).
 - **Create Author Account** (2026-04-08) — Admin/AuthorController with index/create/store, CreateAuthorAccount action class (generates password + sends email), AuthorCredentialsMail mailable with markdown template, CreateAuthorRequest validation, Authors/Index.tsx and Authors/Create.tsx pages, StatusBadge extended with active/suspended variants, form interfaces extracted to types/form.ts. 14 new PHPUnit tests (183 total passing).
+- **Suspend Author Account** (2026-04-08) — Admin/AuthorController suspend/unsuspend methods with role and status guards, AuthorSuspendedMail mailable with markdown template, suspend/unsuspend routes, Authors/Index.tsx with suspend button (ConfirmDialog) and unsuspend button (direct action), ShieldOff/ShieldCheck icons. 14 new PHPUnit tests (197 total passing).
