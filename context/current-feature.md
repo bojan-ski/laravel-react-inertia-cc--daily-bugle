@@ -1,27 +1,12 @@
-# Current Feature: Delete Article
+# Current Feature
 
 ## Status
 
-In Progress
+Not Started
 
 ## Goals
 
-- Delete button on author dashboard article rows with Trash2 icon
-- Reusable ConfirmDialog component with modal overlay (newspaper style)
-- ArticleService `delete()` method for deletion logic
-- Author/ArticleController `destroy()` method with policy authorization
-- DELETE route at `/author/articles/{article}`
-- Only the article's author can delete (ArticlePolicy)
-- Bookmarks cascade-deleted via foreign key constraint
-- PHPUnit tests covering authorization, cascade, redirect, and flash message
-
 ## Notes
-
-- ConfirmDialog will be reused in admin specs (suspend/delete author)
-- Soft deletes NOT used — permanent deletion
-- ArticlePolicy `delete()` method already exists from Edit Article spec
-- Use `router.delete()` for Inertia delete requests
-- Close dialog on success via `onSuccess` callback
 
 ## History
 
@@ -39,3 +24,4 @@ In Progress
 - **Author Dashboard** (2026-04-07) — AuthorLayout with sidebar navigation (My Articles, Write New), StatusBadge reusable component, Author/ArticleController index action, Author/Articles/Index page with table-like article list, status badges, rejection reasons, empty state. Protected by role:author middleware. 9 new PHPUnit tests (105 total passing).
 - **Create Article** (2026-04-07) — ArticleService with unique slug generation, StoreArticleRequest validation, Author/ArticleController create/store methods, MarkdownEditor component with write/preview toggle (textarea + react-markdown), Create.tsx page with useForm and draft/submit workflow. 22 new PHPUnit tests (127 total passing).
 - **Edit Article** (2026-04-07) — ArticlePolicy with update/delete authorization, ArticleService update() with slug regeneration and resubmit logic, UpdateArticleRequest validation, Edit.tsx page with status-aware buttons (draft/rejected show save+submit, pending/approved show update), rejection reason display, author dashboard titles linked to edit page. 13 new PHPUnit tests (140 total passing).
+- **Delete Article** (2026-04-08) — ArticleService delete(), Author/ArticleController destroy() with policy authorization, DELETE route, reusable ConfirmDialog component with modal overlay, Trash2 delete button on dashboard rows, fixed draft-to-submit status transition bug, extracted ArticleStatus/EditArticle types, moved ConfirmDialog+MarkdownEditor to Components/Article/. 8 new PHPUnit tests (148 total passing).
