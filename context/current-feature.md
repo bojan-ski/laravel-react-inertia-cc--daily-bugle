@@ -1,28 +1,12 @@
-# Current Feature — Approve & Reject Articles
+# Current Feature
 
 ## Status
 
-In Progress
+Not Started
 
 ## Goals
 
-- Pending articles page at `/admin/articles/pending` listing all pending articles
-- Approve button sets status to approved and published_at to now
-- Reject button opens dialog requiring a reason, sets status to rejected
-- ArticleService gets approve() and reject() methods
-- Admin/ArticleController with pending, approve, reject actions
-- RejectArticleDialog component with textarea for reason
-- PHPUnit tests covering all happy/failure/edge cases
-
 ## Notes
-
-- Admins do NOT edit articles — only approve or reject
-- Approve/reject endpoints must verify article is currently pending
-- Approve sets published_at (makes article publicly visible via published scope)
-- Reject clears published_at and stores rejection_reason
-- Admin route group already has role:admin middleware from Admin Dashboard feature
-- No email notification to author on approve/reject in this spec
-- Uses existing AdminLayout, ArticleService, ArticleStatus enum
 
 ## History
 
@@ -42,3 +26,4 @@ In Progress
 - **Edit Article** (2026-04-07) — ArticlePolicy with update/delete authorization, ArticleService update() with slug regeneration and resubmit logic, UpdateArticleRequest validation, Edit.tsx page with status-aware buttons (draft/rejected show save+submit, pending/approved show update), rejection reason display, author dashboard titles linked to edit page. 13 new PHPUnit tests (140 total passing).
 - **Delete Article** (2026-04-08) — ArticleService delete(), Author/ArticleController destroy() with policy authorization, DELETE route, reusable ConfirmDialog component with modal overlay, Trash2 delete button on dashboard rows, fixed draft-to-submit status transition bug, extracted ArticleStatus/EditArticle types, moved ConfirmDialog+MarkdownEditor to Components/Article/. 8 new PHPUnit tests (148 total passing).
 - **Admin Dashboard** (2026-04-08) — AdminLayout with sidebar navigation, StatCard reusable component, Admin/DashboardController with 2-query conditional aggregation for article/user stats, Dashboard page with stat cards grid (pending highlighted+clickable), admin route group with role:admin middleware, DashboardStats type. 7 new PHPUnit tests (155 total passing).
+- **Approve & Reject Articles** (2026-04-08) — Admin/ArticleController with pending/approve/reject actions, Admin/ArticleService (approve, reject) and Author/ArticleService (create, update, delete) split from monolithic service, Pending.tsx page with approve/reject buttons and empty state, RejectArticleDialog modal with required reason textarea, PendingArticle type, 3 admin routes. 14 new PHPUnit tests (169 total passing).
