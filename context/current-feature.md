@@ -1,29 +1,12 @@
-# Current Feature: Create Author Account
+# Current Feature
 
 ## Status
 
-In Progress
+Not Started
 
 ## Goals
 
-- Admin can view author management page (`/admin/authors`) listing all authors with status and article count
-- Admin can create author accounts via form (name + email only)
-- Random password generated server-side with `Str::random(16)`
-- Credentials emailed to new author via `AuthorCredentialsMail` mailable
-- Action class pattern (`CreateAuthorAccount`) for the creation logic
-- `StatusBadge` extended with `active`/`suspended` variants
-- Create author form page with info text about auto-generated password
-- Empty state for authors list
-- PHPUnit tests covering happy paths, validation, authorization, and email sending
-
 ## Notes
-
-- Password never exposed to admin — only emailed to the author
-- Use `Mail::to()->send()` (not queued) so admin gets immediate confirmation
-- Dev mail driver is `log` — check `storage/logs/laravel.log`
-- `withCount('articles')` for efficient counting on index page
-- Suspend/delete buttons NOT in this spec (specs 19-20) — leave space but don't implement
-- Action class (not service) because this is a standalone operation with side effects (email)
 
 ## History
 
@@ -44,3 +27,4 @@ In Progress
 - **Delete Article** (2026-04-08) — ArticleService delete(), Author/ArticleController destroy() with policy authorization, DELETE route, reusable ConfirmDialog component with modal overlay, Trash2 delete button on dashboard rows, fixed draft-to-submit status transition bug, extracted ArticleStatus/EditArticle types, moved ConfirmDialog+MarkdownEditor to Components/Article/. 8 new PHPUnit tests (148 total passing).
 - **Admin Dashboard** (2026-04-08) — AdminLayout with sidebar navigation, StatCard reusable component, Admin/DashboardController with 2-query conditional aggregation for article/user stats, Dashboard page with stat cards grid (pending highlighted+clickable), admin route group with role:admin middleware, DashboardStats type. 7 new PHPUnit tests (155 total passing).
 - **Approve & Reject Articles** (2026-04-08) — Admin/ArticleController with pending/approve/reject actions, Admin/ArticleService (approve, reject) and Author/ArticleService (create, update, delete) split from monolithic service, Pending.tsx page with approve/reject buttons and empty state, RejectArticleDialog modal with required reason textarea, PendingArticle type, 3 admin routes. 14 new PHPUnit tests (169 total passing).
+- **Create Author Account** (2026-04-08) — Admin/AuthorController with index/create/store, CreateAuthorAccount action class (generates password + sends email), AuthorCredentialsMail mailable with markdown template, CreateAuthorRequest validation, Authors/Index.tsx and Authors/Create.tsx pages, StatusBadge extended with active/suspended variants, form interfaces extracted to types/form.ts. 14 new PHPUnit tests (183 total passing).
