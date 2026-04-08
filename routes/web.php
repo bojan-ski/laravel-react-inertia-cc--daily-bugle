@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\LoginController;
@@ -28,6 +29,10 @@ Route::middleware(['auth', 'role:author'])->prefix('author')->name('author.')->g
     Route::get('/articles/{article}/edit', [AuthorArticleController::class, 'edit'])->name('articles.edit');
     Route::put('/articles/{article}', [AuthorArticleController::class, 'update'])->name('articles.update');
     Route::delete('/articles/{article}', [AuthorArticleController::class, 'destroy'])->name('articles.destroy');
+});
+
+Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 });
 
 Route::middleware('guest')->group(function () {
