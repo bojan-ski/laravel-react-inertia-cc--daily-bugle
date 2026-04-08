@@ -43,6 +43,7 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::post('/authors', [AuthorController::class, 'store'])->name('authors.store');
     Route::post('/authors/{author}/suspend', [AuthorController::class, 'suspend'])->name('authors.suspend');
     Route::post('/authors/{author}/unsuspend', [AuthorController::class, 'unsuspend'])->name('authors.unsuspend');
+    Route::delete('/authors/{author}', [AuthorController::class, 'destroy'])->name('authors.destroy');
 });
 
 Route::middleware('guest')->group(function () {

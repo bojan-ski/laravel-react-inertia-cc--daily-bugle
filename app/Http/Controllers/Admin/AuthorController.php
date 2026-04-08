@@ -7,6 +7,7 @@ use App\Enums\UserRole;
 use App\Enums\UserStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\CreateAuthorRequest;
+use App\Mail\AuthorDeletedMail;
 use App\Mail\AuthorSuspendedMail;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
@@ -67,5 +68,20 @@ class AuthorController extends Controller
         $author->update(['status' => UserStatus::Active]);
 
         return back()->with('success', 'Author account reactivated.');
+    }
+
+    public function destroy(User $author): RedirectResponse
+    {
+        abort_unless($author->role === UserRole::Author, 404);
+
+        $name = $author->name;
+        $email = $author->email;
+
+        Mail::to($email)->send(new AuthorDeletedMail($name));
+
+        $author->delete();
+
+        return redirect()->route('admin.authors.index')
+            ->with('success', 'Author account and all associated articles deleted. Notification sent.');
     }
 }

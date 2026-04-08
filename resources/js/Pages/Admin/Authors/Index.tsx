@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, router } from '@inertiajs/react';
-import { Users, Plus, ShieldOff, ShieldCheck } from 'lucide-react';
+import { Users, Plus, ShieldOff, ShieldCheck, Trash2 } from 'lucide-react';
 import AdminLayout from '@/Layouts/AdminLayout';
 import StatusBadge from '@/Components/StatusBadge';
 import ConfirmDialog from '@/Components/Article/ConfirmDialog';
@@ -12,6 +12,7 @@ interface AuthorsIndexProps {
 
 export default function Index({ authors }: AuthorsIndexProps) {
     const [suspendingAuthor, setSuspendingAuthor] = useState<Author | null>(null);
+    const [deletingAuthor, setDeletingAuthor] = useState<Author | null>(null);
     const [processing, setProcessing] = useState(false);
 
     function handleSuspend() {
@@ -29,6 +30,17 @@ export default function Index({ authors }: AuthorsIndexProps) {
     function handleUnsuspend(author: Author) {
         router.post(`/admin/authors/${author.id}/unsuspend`, {}, {
             preserveScroll: true,
+        });
+    }
+
+    function handleDelete() {
+        if (!deletingAuthor) return;
+        setProcessing(true);
+        router.delete(`/admin/authors/${deletingAuthor.id}`, {
+            onFinish: () => {
+                setProcessing(false);
+                setDeletingAuthor(null);
+            },
         });
     }
 
@@ -94,6 +106,14 @@ export default function Index({ authors }: AuthorsIndexProps) {
                                                 Unsuspend
                                             </button>
                                         )}
+                                        <button
+                                            type="button"
+                                            onClick={() => setDeletingAuthor(author)}
+                                            className="text-ink-muted hover:text-status-rejected transition"
+                                            title="Delete author"
+                                        >
+                                            <Trash2 className="size-4" />
+                                        </button>
                                         <StatusBadge status={author.status} />
                                     </div>
                                 </div>
@@ -121,6 +141,16 @@ export default function Index({ authors }: AuthorsIndexProps) {
                 title="Suspend Author"
                 message={`Are you sure you want to suspend ${suspendingAuthor?.name}? They will no longer be able to sign in. A notification email will be sent.`}
                 confirmLabel="SUSPEND"
+                processing={processing}
+            />
+
+            <ConfirmDialog
+                open={deletingAuthor !== null}
+                onClose={() => setDeletingAuthor(null)}
+                onConfirm={handleDelete}
+                title="Delete Author Account"
+                message={`Are you sure you want to permanently delete ${deletingAuthor?.name}'s account? This will also delete all ${deletingAuthor?.articlesCount} of their articles. This action cannot be undone.`}
+                confirmLabel="DELETE PERMANENTLY"
                 processing={processing}
             />
         </AdminLayout>

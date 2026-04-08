@@ -1,12 +1,26 @@
-# Current Feature
+# Current Feature: Delete Author Account
 
 ## Status
 
-Not Started
+In Progress
 
 ## Goals
 
+- Delete button on author list rows with confirmation dialog (strong warning including article count)
+- AuthorDeletedMail sent BEFORE deletion (synchronous, not queued)
+- Cascade deletes articles and bookmarks via foreign key constraints
+- Role guard: only author accounts can be deleted through this endpoint
+- Flash message and redirect to authors list after deletion
+- PHPUnit tests covering happy path, cascade, authorization, and email
+
 ## Notes
+
+- Hard delete, not soft delete — permanent removal
+- Must capture author name/email before calling delete (model gone after)
+- Send email BEFORE delete so email address still exists
+- Reuse ConfirmDialog component from spec 15
+- Cascade: articles have cascadeOnDelete on user_id (spec 08), bookmarks on both user_id and article_id (spec 11)
+- router.delete() for Inertia delete request
 
 ## History
 
