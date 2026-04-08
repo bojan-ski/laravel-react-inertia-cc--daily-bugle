@@ -1,7 +1,9 @@
-import { Link } from '@inertiajs/react';
-import { Users, Plus } from 'lucide-react';
+import { useState } from 'react';
+import { Link, router } from '@inertiajs/react';
+import { Users, Plus, ShieldOff, ShieldCheck } from 'lucide-react';
 import AdminLayout from '@/Layouts/AdminLayout';
 import StatusBadge from '@/Components/StatusBadge';
+import ConfirmDialog from '@/Components/Article/ConfirmDialog';
 import { type Author } from '@/types/admin';
 
 interface AuthorsIndexProps {
@@ -9,6 +11,27 @@ interface AuthorsIndexProps {
 }
 
 export default function Index({ authors }: AuthorsIndexProps) {
+    const [suspendingAuthor, setSuspendingAuthor] = useState<Author | null>(null);
+    const [processing, setProcessing] = useState(false);
+
+    function handleSuspend() {
+        if (!suspendingAuthor) return;
+        setProcessing(true);
+        router.post(`/admin/authors/${suspendingAuthor.id}/suspend`, {}, {
+            preserveScroll: true,
+            onFinish: () => {
+                setProcessing(false);
+                setSuspendingAuthor(null);
+            },
+        });
+    }
+
+    function handleUnsuspend(author: Author) {
+        router.post(`/admin/authors/${author.id}/unsuspend`, {}, {
+            preserveScroll: true,
+        });
+    }
+
     return (
         <AdminLayout>
             <div>
@@ -51,7 +74,26 @@ export default function Index({ authors }: AuthorsIndexProps) {
                                             {author.articlesCount} {author.articlesCount === 1 ? 'article' : 'articles'} · Member since {author.createdAt}
                                         </p>
                                     </div>
-                                    <div className="shrink-0">
+                                    <div className="flex items-center gap-3 shrink-0">
+                                        {author.status === 'active' ? (
+                                            <button
+                                                type="button"
+                                                onClick={() => setSuspendingAuthor(author)}
+                                                className="text-ink-muted hover:text-status-rejected text-xs uppercase tracking-wide inline-flex items-center gap-1 transition"
+                                            >
+                                                <ShieldOff className="size-4" />
+                                                Suspend
+                                            </button>
+                                        ) : (
+                                            <button
+                                                type="button"
+                                                onClick={() => handleUnsuspend(author)}
+                                                className="text-ink-muted hover:text-status-approved text-xs uppercase tracking-wide inline-flex items-center gap-1 transition"
+                                            >
+                                                <ShieldCheck className="size-4" />
+                                                Unsuspend
+                                            </button>
+                                        )}
                                         <StatusBadge status={author.status} />
                                     </div>
                                 </div>
@@ -71,6 +113,16 @@ export default function Index({ authors }: AuthorsIndexProps) {
                     </div>
                 )}
             </div>
+
+            <ConfirmDialog
+                open={suspendingAuthor !== null}
+                onClose={() => setSuspendingAuthor(null)}
+                onConfirm={handleSuspend}
+                title="Suspend Author"
+                message={`Are you sure you want to suspend ${suspendingAuthor?.name}? They will no longer be able to sign in. A notification email will be sent.`}
+                confirmLabel="SUSPEND"
+                processing={processing}
+            />
         </AdminLayout>
     );
 }

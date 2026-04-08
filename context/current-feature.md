@@ -1,12 +1,27 @@
-# Current Feature
+# Current Feature: Suspend Author Account
 
 ## Status
 
-Not Started
+In Progress
 
 ## Goals
 
+- Suspend button on author list rows (for active authors) with confirmation dialog
+- Unsuspend button (for suspended authors) — direct action, no confirmation
+- Notification email sent on suspension (AuthorSuspendedMail with markdown template)
+- No email on unsuspend (just a flash message)
+- Controller methods: suspend() and unsuspend() on Admin\AuthorController
+- Routes: POST /admin/authors/{author}/suspend and /unsuspend
+- PHPUnit tests covering all happy paths, failure paths, and edge cases
+
 ## Notes
+
+- EnsureUserHasRole middleware from Auth Phase 1 already blocks suspended users at login
+- Reuse ConfirmDialog component from spec 15 (Components/Article/ConfirmDialog)
+- Verify user being suspended has role "author" — don't allow suspending admins/readers
+- preserveScroll: true on unsuspend so the list doesn't jump
+- Suspended authors' existing published articles stay published
+- No "suspension reason" field — keep it simple for MVP
 
 ## History
 
