@@ -30,6 +30,7 @@ class ArticleController extends Controller
                 'rejectionReason' => $article->rejection_reason,
                 'publishedAt' => $article->published_at?->format('F j, Y'),
                 'createdAt' => $article->created_at->format('F j, Y'),
+                'featuredImageThumbnail' => $article->featuredImageThumbnailUrl(),
             ]);
 
         return Inertia::render('Author/Articles/Index', [
@@ -69,6 +70,7 @@ class ArticleController extends Controller
                 'body' => $article->body,
                 'status' => $article->status->value,
                 'rejectionReason' => $article->rejection_reason,
+                'featuredImage' => $article->featuredImageUrl(),
             ],
         ]);
     }

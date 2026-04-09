@@ -31,6 +31,8 @@ class ArticleController extends Controller
                 'author' => $article->author->name,
                 'date' => $article->published_at->format('F j, Y'),
                 'slug' => $article->slug,
+                'featuredImage' => $article->featuredImageUrl(),
+                'featuredImageThumbnail' => $article->featuredImageThumbnailUrl(),
             ]);
 
         return Inertia::render('Articles/Index', [
@@ -58,6 +60,7 @@ class ArticleController extends Controller
                 'author' => $article->author->name,
                 'date' => $article->published_at->format('F j, Y'),
                 'slug' => $article->slug,
+                'featuredImage' => $article->featuredImageUrl(),
             ],
             'isBookmarked' => auth()->check() ? auth()->user()->hasBookmarked($article) : false,
         ]);

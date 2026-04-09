@@ -22,6 +22,8 @@ class HomeController extends Controller
                     'author' => $article->author->name,
                     'date' => $article->published_at->format('F j, Y'),
                     'slug' => $article->slug,
+                    'featuredImage' => $article->featuredImageUrl(),
+                    'featuredImageThumbnail' => $article->featuredImageThumbnailUrl(),
                 ]),
         ]);
     }

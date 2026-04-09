@@ -21,6 +21,8 @@ class UpdateArticleRequest extends FormRequest
             'title' => ['required', 'string', 'max:255'],
             'excerpt' => ['nullable', 'string', 'max:500'],
             'body' => ['required', 'string'],
+            'featured_image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'remove_featured_image' => ['nullable', 'boolean'],
             'resubmit' => ['nullable', 'boolean'],
         ];
     }

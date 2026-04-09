@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\Storage;
 
 class Article extends Model
 {
@@ -110,5 +111,25 @@ class Article extends Model
     public function isRejected(): bool
     {
         return $this->status === ArticleStatus::Rejected;
+    }
+
+    public function featuredImageUrl(): ?string
+    {
+        if (! $this->featured_image) {
+            return null;
+        }
+
+        return Storage::disk('public')->url($this->featured_image);
+    }
+
+    public function featuredImageThumbnailUrl(): ?string
+    {
+        if (! $this->featured_image) {
+            return null;
+        }
+
+        $thumbnailPath = str_replace('articles/', 'articles/thumbnails/', $this->featured_image);
+
+        return Storage::disk('public')->url($thumbnailPath);
     }
 }
