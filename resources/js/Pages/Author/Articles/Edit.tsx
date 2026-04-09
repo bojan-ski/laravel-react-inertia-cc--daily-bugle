@@ -1,4 +1,4 @@
-import { Head, useForm } from '@inertiajs/react';
+import { Head, Link, useForm } from '@inertiajs/react';
 import AuthorLayout from '@/Layouts/AuthorLayout';
 import MarkdownEditor from '@/Components/Article/MarkdownEditor';
 import type { EditArticle } from '@/types/article';
@@ -22,6 +22,7 @@ export default function Edit({ article }: EditArticleProps) {
 
     const isDraft = article.status === 'draft';
     const isRejected = article.status === 'rejected';
+    const isPending = article.status === 'pending';
     const showDraftAndSubmit = isDraft || isRejected;
 
     return (
@@ -36,7 +37,24 @@ export default function Edit({ article }: EditArticleProps) {
                 <div className="h-px bg-rule flex-1" />
             </div>
 
-            {isRejected && article.rejectionReason && (
+            {isPending && (
+                <div className="border border-status-pending p-6 text-center">
+                    <p className="text-ink font-serif text-lg mb-2">
+                        This article is currently under review and cannot be edited.
+                    </p>
+                    <p className="text-ink-muted text-sm mb-4">
+                        You'll be notified when it's approved or rejected.
+                    </p>
+                    <Link
+                        href="/author/articles"
+                        className="text-highlight text-sm uppercase tracking-wide hover:underline"
+                    >
+                        &larr; Back to My Articles
+                    </Link>
+                </div>
+            )}
+
+            {!isPending && isRejected && article.rejectionReason && (
                 <div className="border border-status-rejected p-4 text-sm mb-6">
                     <p className="text-xs uppercase tracking-widest text-status-rejected mb-1">
                         Rejection Reason
@@ -45,89 +63,91 @@ export default function Edit({ article }: EditArticleProps) {
                 </div>
             )}
 
-            <form onSubmit={(e) => e.preventDefault()} className="space-y-6">
-                <div>
-                    <label htmlFor="title" className="text-xs uppercase tracking-widest text-ink-muted mb-1.5 block">
-                        Title
-                    </label>
-                    <input
-                        id="title"
-                        type="text"
-                        value={data.title}
-                        onChange={(e) => setData('title', e.target.value)}
-                        className="bg-cream border border-rule text-ink px-4 py-2.5 w-full focus:border-ink-muted focus:outline-none font-serif text-lg"
-                        placeholder="Article title..."
-                        autoFocus
-                    />
-                    {errors.title && (
-                        <p className="text-status-rejected text-sm mt-1">{errors.title}</p>
-                    )}
-                </div>
+            {!isPending && (
+                <form onSubmit={(e) => e.preventDefault()} className="space-y-6">
+                    <div>
+                        <label htmlFor="title" className="text-xs uppercase tracking-widest text-ink-muted mb-1.5 block">
+                            Title
+                        </label>
+                        <input
+                            id="title"
+                            type="text"
+                            value={data.title}
+                            onChange={(e) => setData('title', e.target.value)}
+                            className="bg-cream border border-rule text-ink px-4 py-2.5 w-full focus:border-ink-muted focus:outline-none font-serif text-lg"
+                            placeholder="Article title..."
+                            autoFocus
+                        />
+                        {errors.title && (
+                            <p className="text-status-rejected text-sm mt-1">{errors.title}</p>
+                        )}
+                    </div>
 
-                <div>
-                    <label htmlFor="excerpt" className="text-xs uppercase tracking-widest text-ink-muted mb-1.5 block">
-                        Excerpt
-                    </label>
-                    <textarea
-                        id="excerpt"
-                        value={data.excerpt}
-                        onChange={(e) => setData('excerpt', e.target.value)}
-                        rows={3}
-                        className="bg-cream border border-rule text-ink px-4 py-2.5 w-full text-sm focus:border-ink-muted focus:outline-none resize-y"
-                        placeholder="Brief summary (optional)..."
-                    />
-                    {errors.excerpt && (
-                        <p className="text-status-rejected text-sm mt-1">{errors.excerpt}</p>
-                    )}
-                </div>
+                    <div>
+                        <label htmlFor="excerpt" className="text-xs uppercase tracking-widest text-ink-muted mb-1.5 block">
+                            Excerpt
+                        </label>
+                        <textarea
+                            id="excerpt"
+                            value={data.excerpt}
+                            onChange={(e) => setData('excerpt', e.target.value)}
+                            rows={3}
+                            className="bg-cream border border-rule text-ink px-4 py-2.5 w-full text-sm focus:border-ink-muted focus:outline-none resize-y"
+                            placeholder="Brief summary (optional)..."
+                        />
+                        {errors.excerpt && (
+                            <p className="text-status-rejected text-sm mt-1">{errors.excerpt}</p>
+                        )}
+                    </div>
 
-                <div>
-                    <label className="text-xs uppercase tracking-widest text-ink-muted mb-1.5 block">
-                        Body
-                    </label>
-                    <MarkdownEditor
-                        value={data.body}
-                        onChange={(value) => setData('body', value)}
-                        error={errors.body}
-                    />
-                </div>
+                    <div>
+                        <label className="text-xs uppercase tracking-widest text-ink-muted mb-1.5 block">
+                            Body
+                        </label>
+                        <MarkdownEditor
+                            value={data.body}
+                            onChange={(value) => setData('body', value)}
+                            error={errors.body}
+                        />
+                    </div>
 
-                <div className="flex gap-4 pt-2">
-                    {showDraftAndSubmit ? (
-                        <>
+                    <div className="flex gap-4 pt-2">
+                        {showDraftAndSubmit ? (
+                            <>
+                                <button
+                                    type="button"
+                                    onClick={() => handleSubmit(false)}
+                                    disabled={processing}
+                                    className="border border-ink text-ink uppercase tracking-wide text-sm px-6 py-3 hover:bg-cream-dark transition disabled:opacity-50"
+                                >
+                                    {processing && !data.resubmit ? 'Saving...' : 'Save Draft'}
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={() => handleSubmit(true)}
+                                    disabled={processing}
+                                    className="bg-masthead text-cream-light uppercase tracking-wide text-sm px-6 py-3 hover:bg-highlight transition disabled:opacity-50"
+                                >
+                                    {processing && data.resubmit
+                                        ? 'Submitting...'
+                                        : isRejected
+                                            ? 'Resubmit for Approval'
+                                            : 'Submit for Approval'}
+                                </button>
+                            </>
+                        ) : (
                             <button
                                 type="button"
                                 onClick={() => handleSubmit(false)}
                                 disabled={processing}
-                                className="border border-ink text-ink uppercase tracking-wide text-sm px-6 py-3 hover:bg-cream-dark transition disabled:opacity-50"
-                            >
-                                {processing && !data.resubmit ? 'Saving...' : 'Save Draft'}
-                            </button>
-                            <button
-                                type="button"
-                                onClick={() => handleSubmit(true)}
-                                disabled={processing}
                                 className="bg-masthead text-cream-light uppercase tracking-wide text-sm px-6 py-3 hover:bg-highlight transition disabled:opacity-50"
                             >
-                                {processing && data.resubmit
-                                    ? 'Submitting...'
-                                    : isRejected
-                                        ? 'Resubmit for Approval'
-                                        : 'Submit for Approval'}
+                                {processing ? 'Updating...' : 'Update'}
                             </button>
-                        </>
-                    ) : (
-                        <button
-                            type="button"
-                            onClick={() => handleSubmit(false)}
-                            disabled={processing}
-                            className="bg-masthead text-cream-light uppercase tracking-wide text-sm px-6 py-3 hover:bg-highlight transition disabled:opacity-50"
-                        >
-                            {processing ? 'Updating...' : 'Update'}
-                        </button>
-                    )}
-                </div>
-            </form>
+                        )}
+                    </div>
+                </form>
+            )}
         </AuthorLayout>
     );
 }

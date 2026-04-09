@@ -16,7 +16,7 @@ class ArticleServiceTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->service = new ArticleService;
+        $this->service = app(ArticleService::class);
     }
 
     public function test_creates_article_with_correct_attributes(): void

@@ -58,7 +58,7 @@ class ArticleController extends Controller
 
     public function edit(Article $article): Response
     {
-        Gate::authorize('update', $article);
+        Gate::authorize('view', $article);
 
         return Inertia::render('Author/Articles/Edit', [
             'article' => [

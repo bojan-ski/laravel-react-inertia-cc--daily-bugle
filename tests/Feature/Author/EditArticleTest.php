@@ -98,7 +98,7 @@ class EditArticleTest extends TestCase
         $this->assertEquals('keep-this-title', $article->slug);
     }
 
-    public function test_updating_approved_article_keeps_approved_status(): void
+    public function test_updating_approved_article_reverts_to_pending(): void
     {
         $author = User::factory()->author()->create();
         $article = Article::factory()->approved()->create(['user_id' => $author->id]);
@@ -109,21 +109,20 @@ class EditArticleTest extends TestCase
         ]);
 
         $article->refresh();
-        $this->assertEquals('approved', $article->status->value);
+        $this->assertEquals('pending', $article->status->value);
     }
 
-    public function test_updating_pending_article_keeps_pending_status(): void
+    public function test_updating_pending_article_is_forbidden(): void
     {
         $author = User::factory()->author()->create();
         $article = Article::factory()->pending()->create(['user_id' => $author->id]);
 
-        $this->actingAs($author)->put("/author/articles/{$article->id}", [
+        $response = $this->actingAs($author)->put("/author/articles/{$article->id}", [
             'title' => 'Updated Pending Article',
             'body' => 'Updated body.',
         ]);
 
-        $article->refresh();
-        $this->assertEquals('pending', $article->status->value);
+        $response->assertForbidden();
     }
 
     public function test_rejected_article_can_be_resubmitted(): void
@@ -163,7 +162,7 @@ class EditArticleTest extends TestCase
         $this->assertEquals('pending', $article->status->value);
     }
 
-    public function test_resubmit_flag_ignored_for_non_rejected_article(): void
+    public function test_resubmit_flag_on_approved_article_still_reverts_to_pending(): void
     {
         $author = User::factory()->author()->create();
         $article = Article::factory()->approved()->create(['user_id' => $author->id]);
@@ -175,7 +174,7 @@ class EditArticleTest extends TestCase
         ]);
 
         $article->refresh();
-        $this->assertEquals('approved', $article->status->value);
+        $this->assertEquals('pending', $article->status->value);
     }
 
     public function test_reader_cannot_access_edit_page(): void

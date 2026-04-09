@@ -5,10 +5,13 @@ namespace App\Services\Author;
 use App\Enums\ArticleStatus;
 use App\Models\Article;
 use App\Models\User;
+use App\Services\ArticleService as BaseArticleService;
 use Illuminate\Support\Str;
 
 class ArticleService
 {
+    public function __construct(private BaseArticleService $articleService) {}
+
     public function create(User $author, array $data, bool $submitForApproval = false): Article
     {
         $slug = $this->generateUniqueSlug($data['title']);
@@ -32,12 +35,15 @@ class ArticleService
             $article->slug = $this->generateUniqueSlug($data['title'], $article->id);
         }
 
-        if ($resubmit && ($article->isDraft() || $article->isRejected())) {
-            $article->status = ArticleStatus::Pending;
-            $article->rejection_reason = null;
-        }
+        $wasApproved = $article->isApproved();
 
         $article->save();
+
+        if ($wasApproved) {
+            $this->articleService->transition($article, ArticleStatus::Pending);
+        } elseif ($resubmit && ($article->isDraft() || $article->isRejected())) {
+            $this->articleService->transition($article, ArticleStatus::Pending);
+        }
 
         return $article;
     }

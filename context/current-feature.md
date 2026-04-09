@@ -1,12 +1,28 @@
-# Current Feature
+# Current Feature: Article Status Workflow
 
 ## Status
 
-Not Started
+In Progress
 
 ## Goals
 
+- Add `transition()` method to ArticleService as single source of truth for valid status changes
+- Create `InvalidStatusTransitionException` for invalid transitions (renders properly in Inertia)
+- Refactor existing `approve()` and `reject()` methods to delegate to `transition()`
+- Enforce valid transition rules (draft→pending, pending→approved/rejected, rejected→pending/draft, approved stays approved on edit)
+- Guard against invalid transitions (draft→approved, pending→draft, etc.)
+- Manage side effects: `published_at` set on approval, cleared on rejection/draft; `rejection_reason` cleared on pending/draft
+- Block authors from editing pending articles (policy + Edit page fallback notice)
+- PHPUnit tests for all transition paths, side effects, and policy changes
+
 ## Notes
+
+- This is a hardening pass — no new UI features, makes existing flows more robust
+- Option B chosen: edits to approved articles revert to pending (re-approval needed)
+- Don't break existing tests — refactored methods must behave identically
+- Exception should render as Inertia redirect with error flash, not JSON
+- Files to create: `InvalidStatusTransitionException`, `StatusWorkflowTest`
+- Files to modify: `ArticleService`, `ArticlePolicy`, `Edit.tsx`
 
 ## History
 
