@@ -1,28 +1,12 @@
-# Current Feature: Article Status Workflow
+# Current Feature
 
 ## Status
 
-In Progress
+Not Started
 
 ## Goals
 
-- Add `transition()` method to ArticleService as single source of truth for valid status changes
-- Create `InvalidStatusTransitionException` for invalid transitions (renders properly in Inertia)
-- Refactor existing `approve()` and `reject()` methods to delegate to `transition()`
-- Enforce valid transition rules (draft→pending, pending→approved/rejected, rejected→pending/draft, approved stays approved on edit)
-- Guard against invalid transitions (draft→approved, pending→draft, etc.)
-- Manage side effects: `published_at` set on approval, cleared on rejection/draft; `rejection_reason` cleared on pending/draft
-- Block authors from editing pending articles (policy + Edit page fallback notice)
-- PHPUnit tests for all transition paths, side effects, and policy changes
-
 ## Notes
-
-- This is a hardening pass — no new UI features, makes existing flows more robust
-- Option B chosen: edits to approved articles revert to pending (re-approval needed)
-- Don't break existing tests — refactored methods must behave identically
-- Exception should render as Inertia redirect with error flash, not JSON
-- Files to create: `InvalidStatusTransitionException`, `StatusWorkflowTest`
-- Files to modify: `ArticleService`, `ArticlePolicy`, `Edit.tsx`
 
 ## History
 
@@ -46,3 +30,4 @@ In Progress
 - **Create Author Account** (2026-04-08) — Admin/AuthorController with index/create/store, CreateAuthorAccount action class (generates password + sends email), AuthorCredentialsMail mailable with markdown template, CreateAuthorRequest validation, Authors/Index.tsx and Authors/Create.tsx pages, StatusBadge extended with active/suspended variants, form interfaces extracted to types/form.ts. 14 new PHPUnit tests (183 total passing).
 - **Suspend Author Account** (2026-04-08) — Admin/AuthorController suspend/unsuspend methods with role and status guards, AuthorSuspendedMail mailable with markdown template, suspend/unsuspend routes, Authors/Index.tsx with suspend button (ConfirmDialog) and unsuspend button (direct action), ShieldOff/ShieldCheck icons. 14 new PHPUnit tests (197 total passing).
 - **Delete Author Account** (2026-04-08) — Admin/AuthorController destroy method with role guard, AuthorDeletedMail sent before deletion, cascade deletes articles and bookmarks via FK constraints, Trash2 delete button with ConfirmDialog on Authors/Index.tsx, DELETE route. 11 new PHPUnit tests (208 total passing).
+- **Article Status Workflow** (2026-04-09) — Shared ArticleService with transition() method as single source of truth for valid status changes, InvalidStatusTransitionException with Inertia-friendly rendering, Admin/Author services refactored to delegate to transition(), valid transition enforcement (draft→pending, pending→approved/rejected, rejected→pending/draft), approved→pending on edit (re-approval required), policy split (view for edit page, update blocks pending), Edit.tsx pending notice fallback. 27 new PHPUnit tests (235 total passing).
