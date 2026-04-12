@@ -1,26 +1,12 @@
-# Current Feature: Featured Image Frontend
+# Current Feature
 
 ## Status
 
-In Progress
+Not Started
 
 ## Goals
 
-- ImageUpload reusable component with preview, drag-and-drop, and remove functionality
-- Create article page: image upload with forceFormData on submit
-- Edit article page: existing image display, upload new, remove option
-- ArticleCard: optional thumbnail with hover scale(1.05) effect
-- Single article page: full-size featured image between meta and body
-- Author dashboard: small thumbnail next to article titles
-- Backwards compatible — cards without images render as before
-
 ## Notes
-
-- `forceFormData: true` required for Inertia file uploads
-- `URL.createObjectURL(file)` for preview — revoke on unmount/change
-- `put()` with files sends as POST with `_method: PUT` (method spoofing)
-- No PHPUnit tests — visual/frontend-only feature (backend tested in spec 23)
-- Thumbnails (600px) on cards, full images (1200px) on article page
 
 ## History
 
@@ -46,3 +32,4 @@ In Progress
 - **Delete Author Account** (2026-04-08) — Admin/AuthorController destroy method with role guard, AuthorDeletedMail sent before deletion, cascade deletes articles and bookmarks via FK constraints, Trash2 delete button with ConfirmDialog on Authors/Index.tsx, DELETE route. 11 new PHPUnit tests (208 total passing).
 - **Article Status Workflow** (2026-04-09) — Shared ArticleService with transition() method as single source of truth for valid status changes, InvalidStatusTransitionException with Inertia-friendly rendering, Admin/Author services refactored to delegate to transition(), valid transition enforcement (draft→pending, pending→approved/rejected, rejected→pending/draft), approved→pending on edit (re-approval required), policy split (view for edit page, update blocks pending), Edit.tsx pending notice fallback. 27 new PHPUnit tests (235 total passing).
 - **Featured Image Backend** (2026-04-09) — Intervention Image v4 with Author/ImageService for upload (1200px), thumbnail (600px), WebP conversion, and cleanup. StoreArticleRequest/UpdateArticleRequest accept image uploads (max 2MB, jpg/png/webp). Author/ArticleService handles images in create/update/delete. Article model featuredImageUrl()/featuredImageThumbnailUrl() helpers. Controllers include image URLs in Inertia responses. 13 new PHPUnit tests (248 total passing).
+- **Featured Image Frontend** (2026-04-12) — ImageUpload component (Components/Article/) with drag-drop, preview via URL.createObjectURL, and remove. Create.tsx with forceFormData file upload. Edit.tsx with existing image display, remove option, _method PUT spoofing. ArticleCard thumbnail with hover:scale-105 effect, backwards compatible. Show.tsx full-size image between meta and body. Author dashboard 12x12 thumbnails with FileText placeholder. Admin Pending.tsx 24x24 thumbnails. Updated TypeScript types across Article, ArticleDetail, EditArticle, AuthorArticle, PendingArticle. Fixed APP_URL for correct storage URLs.
