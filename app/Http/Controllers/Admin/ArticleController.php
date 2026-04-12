@@ -25,6 +25,7 @@ class ArticleController extends Controller
                 'excerpt' => $article->excerpt,
                 'author' => $article->author->name,
                 'createdAt' => $article->created_at->format('F j, Y'),
+                'featuredImageThumbnail' => $article->featuredImageThumbnailUrl(),
             ]);
 
         return Inertia::render('Admin/Articles/Pending', ['articles' => $articles]);

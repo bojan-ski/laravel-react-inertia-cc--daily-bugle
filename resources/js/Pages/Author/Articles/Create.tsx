@@ -1,18 +1,22 @@
 import { Head, useForm } from '@inertiajs/react';
 import AuthorLayout from '@/Layouts/AuthorLayout';
 import MarkdownEditor from '@/Components/Article/MarkdownEditor';
+import ImageUpload from '@/Components/Article/ImageUpload';
 
 export default function Create() {
     const { data, setData, post, processing, errors } = useForm({
         title: '',
         excerpt: '',
         body: '',
+        featured_image: null as File | null,
         submit_for_approval: false,
     });
 
     function handleSubmit(submitForApproval: boolean) {
         data.submit_for_approval = submitForApproval;
-        post('/author/articles');
+        post('/author/articles', {
+            forceFormData: true,
+        });
     }
 
     return (
@@ -61,6 +65,18 @@ export default function Create() {
                     {errors.excerpt && (
                         <p className="text-status-rejected text-sm mt-1">{errors.excerpt}</p>
                     )}
+                </div>
+
+                <div>
+                    <label className="text-xs uppercase tracking-widest text-ink-muted mb-1.5 block">
+                        Featured Image
+                    </label>
+                    <ImageUpload
+                        value={data.featured_image}
+                        existingImage={null}
+                        onChange={(file) => setData('featured_image', file)}
+                        error={errors.featured_image}
+                    />
                 </div>
 
                 <div>

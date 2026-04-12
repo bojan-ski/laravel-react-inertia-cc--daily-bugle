@@ -63,6 +63,14 @@ export default function Show({ article, isBookmarked }: ArticleShowProps) {
 
                 <div className="border-t border-rule my-8" />
 
+                {article.featuredImage && (
+                    <img
+                        src={article.featuredImage}
+                        alt={article.title}
+                        className="w-full max-h-96 object-cover my-8"
+                    />
+                )}
+
                 <div className="font-serif-body text-ink text-lg leading-relaxed prose-content">
                     <ReactMarkdown
                         components={{

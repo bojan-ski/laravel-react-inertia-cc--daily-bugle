@@ -4,6 +4,7 @@ export interface PendingArticle {
     excerpt: string | null;
     author: string;
     createdAt: string;
+    featuredImageThumbnail: string | null;
 }
 
 export type UserStatus = 'active' | 'suspended';

@@ -4,6 +4,8 @@ export interface Article {
     author: string;
     date: string;
     slug: string;
+    featuredImage?: string | null;
+    featuredImageThumbnail?: string | null;
 }
 
 export interface ArticleDetail {
@@ -13,6 +15,7 @@ export interface ArticleDetail {
     author: string;
     date: string;
     slug: string;
+    featuredImage?: string | null;
 }
 
 export type ArticleStatus = 'draft' | 'pending' | 'approved' | 'rejected';
@@ -25,6 +28,7 @@ export interface EditArticle {
     body: string;
     status: ArticleStatus;
     rejectionReason: string | null;
+    featuredImage: string | null;
 }
 
 export interface AuthorArticle {
@@ -36,4 +40,5 @@ export interface AuthorArticle {
     rejectionReason: string | null;
     publishedAt: string | null;
     createdAt: string;
+    featuredImageThumbnail: string | null;
 }

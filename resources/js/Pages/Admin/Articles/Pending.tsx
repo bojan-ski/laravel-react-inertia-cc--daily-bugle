@@ -35,6 +35,15 @@ export default function Pending({ articles }: PendingArticlesProps) {
                     <div className="border-t border-rule">
                         {articles.map((article) => (
                             <div key={article.id} className="border-b border-rule py-6">
+                                <div className="flex items-start gap-4">
+                                    {article.featuredImageThumbnail && (
+                                        <img
+                                            src={article.featuredImageThumbnail}
+                                            alt={article.title}
+                                            className="w-24 h-24 object-cover rounded-sm shrink-0"
+                                        />
+                                    )}
+                                    <div className="min-w-0 flex-1">
                                 <h2 className="font-serif-display text-xl font-bold text-ink">
                                     {article.title}
                                 </h2>
@@ -61,6 +70,8 @@ export default function Pending({ articles }: PendingArticlesProps) {
                                     >
                                         REJECT
                                     </button>
+                                </div>
+                                    </div>
                                 </div>
                             </div>
                         ))}

@@ -1,6 +1,7 @@
 import { Head, Link, useForm } from '@inertiajs/react';
 import AuthorLayout from '@/Layouts/AuthorLayout';
 import MarkdownEditor from '@/Components/Article/MarkdownEditor';
+import ImageUpload from '@/Components/Article/ImageUpload';
 import type { EditArticle } from '@/types/article';
 
 interface EditArticleProps {
@@ -8,16 +9,25 @@ interface EditArticleProps {
 }
 
 export default function Edit({ article }: EditArticleProps) {
-    const { data, setData, put, processing, errors } = useForm({
+    const { data, setData, post, processing, errors } = useForm({
         title: article.title,
         excerpt: article.excerpt || '',
         body: article.body,
+        featured_image: null as File | null,
+        remove_featured_image: false,
         resubmit: false,
+        _method: 'put',
     });
 
     function handleSubmit(resubmit: boolean = false) {
         data.resubmit = resubmit;
-        put(`/author/articles/${article.id}`);
+        post(`/author/articles/${article.id}`, {
+            forceFormData: true,
+        });
+    }
+
+    function handleRemoveImage() {
+        setData('remove_featured_image', true);
     }
 
     const isDraft = article.status === 'draft';
@@ -98,6 +108,24 @@ export default function Edit({ article }: EditArticleProps) {
                         {errors.excerpt && (
                             <p className="text-status-rejected text-sm mt-1">{errors.excerpt}</p>
                         )}
+                    </div>
+
+                    <div>
+                        <label className="text-xs uppercase tracking-widest text-ink-muted mb-1.5 block">
+                            Featured Image
+                        </label>
+                        <ImageUpload
+                            value={data.featured_image}
+                            existingImage={data.remove_featured_image ? null : article.featuredImage}
+                            onChange={(file) => {
+                                setData('featured_image', file);
+                                if (file) {
+                                    setData('remove_featured_image', false);
+                                }
+                            }}
+                            onRemove={handleRemoveImage}
+                            error={errors.featured_image}
+                        />
                     </div>
 
                     <div>

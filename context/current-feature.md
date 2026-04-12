@@ -1,12 +1,26 @@
-# Current Feature
+# Current Feature: Featured Image Frontend
 
 ## Status
 
-Not Started
+In Progress
 
 ## Goals
 
+- ImageUpload reusable component with preview, drag-and-drop, and remove functionality
+- Create article page: image upload with forceFormData on submit
+- Edit article page: existing image display, upload new, remove option
+- ArticleCard: optional thumbnail with hover scale(1.05) effect
+- Single article page: full-size featured image between meta and body
+- Author dashboard: small thumbnail next to article titles
+- Backwards compatible — cards without images render as before
+
 ## Notes
+
+- `forceFormData: true` required for Inertia file uploads
+- `URL.createObjectURL(file)` for preview — revoke on unmount/change
+- `put()` with files sends as POST with `_method: PUT` (method spoofing)
+- No PHPUnit tests — visual/frontend-only feature (backend tested in spec 23)
+- Thumbnails (600px) on cards, full images (1200px) on article page
 
 ## History
 
