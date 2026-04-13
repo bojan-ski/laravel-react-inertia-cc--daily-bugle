@@ -1,6 +1,6 @@
 import { Link, usePage } from '@inertiajs/react';
 import { Newspaper } from 'lucide-react';
-import SectionDivider from '@/Components/SectionDivider';
+import SectionDivider from '@/Components/Global/SectionDivider';
 import type { SharedProps } from '@/types/shared';
 
 export default function HeroSection() {

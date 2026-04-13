@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { Link, usePage, router } from '@inertiajs/react';
-import { Menu, X, Bookmark, User, LogOut } from 'lucide-react';
+import { Menu, X, Bookmark, User, LogOut, Newspaper, Info, LayoutDashboard } from 'lucide-react';
 import type { SharedProps } from '@/types/shared';
 
 export default function Navbar() {
-    const [ isOpen, setIsOpen ] = useState(false);
+    const [isOpen, setIsOpen] = useState(false);
     const { auth } = usePage<SharedProps>().props;
 
     const closeMenu = () => setIsOpen(false);
@@ -12,6 +12,12 @@ export default function Navbar() {
     const handleLogout = () => {
         router.post('/logout');
     };
+
+    const dashboardPath = auth.user?.role === 'admin'
+        ? '/admin'
+        : auth.user?.role === 'author'
+            ? '/author/articles'
+            : null;
 
     return (
         <nav className="bg-cream-light border-b border-rule">
@@ -22,20 +28,22 @@ export default function Navbar() {
                     <div className="flex items-center gap-8">
                         <Link
                             href="/articles"
-                            className="text-sm uppercase tracking-widest text-ink-light hover:text-ink transition"
+                            className="flex items-center gap-1.5 text-sm uppercase tracking-widest text-ink-light hover:text-ink transition"
                         >
+                            <Newspaper className="size-4" />
                             All Articles
                         </Link>
                         <Link
                             href="/about"
-                            className="text-sm uppercase tracking-widest text-ink-light hover:text-ink transition"
+                            className="flex items-center gap-1.5 text-sm uppercase tracking-widest text-ink-light hover:text-ink transition"
                         >
+                            <Info className="size-4" />
                             About
                         </Link>
                     </div>
 
                     {/* Center masthead */}
-                    <div className="text-center">
+                    <Link href="/" className="text-center block">
                         <span className="text-xs uppercase tracking-widest text-ink-muted">
                             Est. 1930
                         </span>
@@ -45,7 +53,7 @@ export default function Navbar() {
                         <span className="text-xs uppercase tracking-widest text-ink-muted">
                             Truth &bull; Integrity &bull; Excellence
                         </span>
-                    </div>
+                    </Link>
 
                     {/* Right links */}
                     <div className="flex items-center gap-6">
@@ -60,9 +68,19 @@ export default function Navbar() {
                         )}
                         {auth.user ? (
                             <div className="flex items-center gap-4">
-                                <span className="text-sm uppercase tracking-wide text-ink">
-                                    {auth.user.name}
-                                </span>
+                                {dashboardPath ? (
+                                    <Link
+                                        href={dashboardPath}
+                                        className="flex items-center gap-1.5 text-sm uppercase tracking-wide text-ink hover:text-highlight transition"
+                                    >
+                                        <LayoutDashboard className="size-4" />
+                                        {auth.user.name}
+                                    </Link>
+                                ) : (
+                                    <span className="text-sm uppercase tracking-wide text-ink">
+                                        {auth.user.name}
+                                    </span>
+                                )}
                                 <button
                                     onClick={handleLogout}
                                     className="flex items-center gap-1.5 border border-ink text-ink text-sm uppercase tracking-wide px-4 py-1.5 hover:bg-ink hover:text-cream-light transition"
@@ -86,7 +104,7 @@ export default function Navbar() {
                 {/* Mobile navbar */}
                 <div className="flex md:hidden items-center justify-between py-3">
                     {/* Mobile masthead */}
-                    <div className="text-center flex-1">
+                    <Link href="/" className="text-center flex-1">
                         <span className="text-xs uppercase tracking-widest text-ink-muted leading-none">
                             Est. 1930
                         </span>
@@ -96,7 +114,7 @@ export default function Navbar() {
                         <span className="text-[10px] uppercase tracking-widest text-ink-muted leading-none">
                             Truth &bull; Integrity &bull; Excellence
                         </span>
-                    </div>
+                    </Link>
 
                     {/* Hamburger button */}
                     <button
@@ -116,15 +134,17 @@ export default function Navbar() {
                         <Link
                             href="/articles"
                             onClick={closeMenu}
-                            className="text-sm uppercase tracking-widest text-ink-light hover:text-ink transition"
+                            className="flex items-center gap-1.5 text-sm uppercase tracking-widest text-ink-light hover:text-ink transition"
                         >
+                            <Newspaper className="size-4" />
                             All Articles
                         </Link>
                         <Link
                             href="/about"
                             onClick={closeMenu}
-                            className="text-sm uppercase tracking-widest text-ink-light hover:text-ink transition"
+                            className="flex items-center gap-1.5 text-sm uppercase tracking-widest text-ink-light hover:text-ink transition"
                         >
+                            <Info className="size-4" />
                             About
                         </Link>
                         {auth.user && (
@@ -135,6 +155,16 @@ export default function Navbar() {
                             >
                                 <Bookmark className="size-4" />
                                 Bookmarks
+                            </Link>
+                        )}
+                        {auth.user && dashboardPath && (
+                            <Link
+                                href={dashboardPath}
+                                onClick={closeMenu}
+                                className="flex items-center gap-1.5 text-sm uppercase tracking-widest text-ink-light hover:text-ink transition"
+                            >
+                                <LayoutDashboard className="size-4" />
+                                Dashboard
                             </Link>
                         )}
                         {auth.user ? (

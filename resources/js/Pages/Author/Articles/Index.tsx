@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Head, Link, router } from '@inertiajs/react';
 import { FileText, Calendar, Trash2 } from 'lucide-react';
 import AuthorLayout from '@/Layouts/AuthorLayout';
-import StatusBadge from '@/Components/StatusBadge';
+import StatusBadge from '@/Components/Global/StatusBadge';
 import ConfirmDialog from '@/Components/Article/ConfirmDialog';
 import type { AuthorArticle } from '@/types/article';
 

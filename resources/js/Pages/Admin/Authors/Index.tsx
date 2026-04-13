@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Head, Link, router } from '@inertiajs/react';
 import { Users, Plus, ShieldOff, ShieldCheck, Trash2 } from 'lucide-react';
 import AdminLayout from '@/Layouts/AdminLayout';
-import StatusBadge from '@/Components/StatusBadge';
+import StatusBadge from '@/Components/Global/StatusBadge';
 import ConfirmDialog from '@/Components/Article/ConfirmDialog';
 import { type Author } from '@/types/admin';
 

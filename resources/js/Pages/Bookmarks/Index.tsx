@@ -1,7 +1,7 @@
 import { Head } from '@inertiajs/react';
 import { BookmarkX } from 'lucide-react';
 import GuestLayout from '@/Layouts/GuestLayout';
-import SectionDivider from '@/Components/SectionDivider';
+import SectionDivider from '@/Components/Global/SectionDivider';
 import ArticleCard from '@/Components/Articles/ArticleCard';
 import type { Article } from '@/types/article';
 

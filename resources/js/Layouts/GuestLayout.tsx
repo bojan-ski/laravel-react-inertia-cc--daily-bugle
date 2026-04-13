@@ -1,7 +1,7 @@
 import { type ReactNode } from 'react';
-import Navbar from '@/Components/Navbar';
-import Footer from '@/Components/Footer';
-import FlashMessage from '@/Components/FlashMessage';
+import Navbar from '@/Components/Layout/Navbar';
+import Footer from '@/Components/Layout/Footer';
+import FlashMessage from '@/Components/Global/FlashMessage';
 
 interface GuestLayoutProps {
     children: ReactNode;

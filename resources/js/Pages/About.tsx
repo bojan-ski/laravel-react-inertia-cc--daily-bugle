@@ -1,7 +1,7 @@
 import { Head } from '@inertiajs/react';
 import { Newspaper } from 'lucide-react';
 import GuestLayout from '@/Layouts/GuestLayout';
-import SectionDivider from '@/Components/SectionDivider';
+import SectionDivider from '@/Components/Global/SectionDivider';
 
 export default function About() {
     return (

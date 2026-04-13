@@ -2,7 +2,7 @@ import { Head, Link, router } from '@inertiajs/react';
 import { ArrowLeft, User, Calendar, Bookmark, BookmarkCheck } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import GuestLayout from '@/Layouts/GuestLayout';
-import SectionDivider from '@/Components/SectionDivider';
+import SectionDivider from '@/Components/Global/SectionDivider';
 import type { ArticleDetail } from '@/types/article';
 
 interface ArticleShowProps {
