@@ -1,4 +1,4 @@
-import { router } from '@inertiajs/react';
+import { Head } from '@inertiajs/react';
 import { BookmarkX } from 'lucide-react';
 import GuestLayout from '@/Layouts/GuestLayout';
 import SectionDivider from '@/Components/SectionDivider';
@@ -12,6 +12,7 @@ interface BookmarksIndexProps {
 export default function Index({ bookmarks }: BookmarksIndexProps) {
     return (
         <GuestLayout>
+            <Head title="My Bookmarks" />
             <div className="max-w-7xl mx-auto px-4 py-12">
                 <div className="text-center mb-10">
                     <h1 className="text-sm uppercase tracking-widest text-ink-muted">

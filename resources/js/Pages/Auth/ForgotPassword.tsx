@@ -10,7 +10,7 @@ export default function ForgotPassword() {
         <AuthLayout>
             <Head title="Forgot Password" />
 
-            <h1 className="font-serif text-2xl font-bold text-ink text-center mb-4">
+            <h1 className="font-serif-display text-2xl font-bold text-ink text-center mb-4">
                 Forgot Password
             </h1>
 

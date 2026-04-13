@@ -38,7 +38,8 @@ class LoginController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended($this->defaultRedirectPath($request->user()));
+        return redirect()->intended($this->defaultRedirectPath($request->user()))
+            ->with('success', 'Welcome back!');
     }
 
     public function destroy(Request $request): RedirectResponse
@@ -48,7 +49,7 @@ class LoginController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect('/');
+        return redirect('/')->with('success', 'You have been signed out.');
     }
 
     private function defaultRedirectPath(User $user): string

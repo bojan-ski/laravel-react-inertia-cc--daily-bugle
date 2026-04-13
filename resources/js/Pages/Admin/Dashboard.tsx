@@ -1,3 +1,4 @@
+import { Head } from '@inertiajs/react';
 import { FileText, Clock, CheckCircle, FilePen, User, PenTool } from 'lucide-react';
 import AdminLayout from '@/Layouts/AdminLayout';
 import StatCard from '@/Components/Admin/StatCard';
@@ -10,6 +11,7 @@ interface DashboardProps {
 export default function Dashboard({ stats }: DashboardProps) {
     return (
         <AdminLayout>
+            <Head title="Admin Dashboard" />
             <div>
                 {/* Page header */}
                 <div className="flex items-center gap-3 mb-8">

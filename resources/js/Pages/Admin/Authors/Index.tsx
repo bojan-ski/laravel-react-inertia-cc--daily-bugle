@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, router } from '@inertiajs/react';
+import { Head, Link, router } from '@inertiajs/react';
 import { Users, Plus, ShieldOff, ShieldCheck, Trash2 } from 'lucide-react';
 import AdminLayout from '@/Layouts/AdminLayout';
 import StatusBadge from '@/Components/StatusBadge';
@@ -46,6 +46,7 @@ export default function Index({ authors }: AuthorsIndexProps) {
 
     return (
         <AdminLayout>
+            <Head title="Author Management" />
             <div>
                 {/* Page header */}
                 <div className="flex items-center justify-between mb-2">

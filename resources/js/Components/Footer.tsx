@@ -1,8 +1,10 @@
-import { Link } from '@inertiajs/react';
+import { Link, usePage } from '@inertiajs/react';
 import { Newspaper } from 'lucide-react';
 import SectionDivider from '@/Components/SectionDivider';
+import type { SharedProps } from '@/types/shared';
 
 export default function Footer() {
+    const { auth } = usePage<SharedProps>().props;
     const currentYear = new Date().getFullYear();
 
     return (
@@ -43,12 +45,12 @@ export default function Footer() {
                                 </Link>
                             </li>
                             <li>
-                                <a
-                                    href="#"
+                                <Link
+                                    href="/about"
                                     className="text-ink-light hover:text-ink text-sm transition"
                                 >
                                     About Us
-                                </a>
+                                </Link>
                             </li>
                         </ul>
                     </div>
@@ -59,30 +61,35 @@ export default function Footer() {
                             Account
                         </h3>
                         <ul className="space-y-2">
-                            <li>
-                                <Link
-                                    href="/login"
-                                    className="text-ink-light hover:text-ink text-sm transition"
-                                >
-                                    Sign In
-                                </Link>
-                            </li>
-                            <li>
-                                <Link
-                                    href="/register"
-                                    className="text-ink-light hover:text-ink text-sm transition"
-                                >
-                                    Create Account
-                                </Link>
-                            </li>
-                            <li>
-                                <Link
-                                    href="/bookmarks"
-                                    className="text-ink-light hover:text-ink text-sm transition"
-                                >
-                                    My Bookmarks
-                                </Link>
-                            </li>
+                            {auth.user ? (
+                                <li>
+                                    <Link
+                                        href="/bookmarks"
+                                        className="text-ink-light hover:text-ink text-sm transition"
+                                    >
+                                        My Bookmarks
+                                    </Link>
+                                </li>
+                            ) : (
+                                <>
+                                    <li>
+                                        <Link
+                                            href="/login"
+                                            className="text-ink-light hover:text-ink text-sm transition"
+                                        >
+                                            Sign In
+                                        </Link>
+                                    </li>
+                                    <li>
+                                        <Link
+                                            href="/register"
+                                            className="text-ink-light hover:text-ink text-sm transition"
+                                        >
+                                            Create Account
+                                        </Link>
+                                    </li>
+                                </>
+                            )}
                         </ul>
                     </div>
                 </div>

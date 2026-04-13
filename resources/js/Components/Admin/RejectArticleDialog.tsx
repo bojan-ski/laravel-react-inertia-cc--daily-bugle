@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { router } from '@inertiajs/react';
 
 interface RejectArticleDialogProps {
@@ -14,6 +14,7 @@ export default function RejectArticleDialog({
     articleId,
     articleTitle,
 }: RejectArticleDialogProps) {
+    const dialogRef = useRef<HTMLDivElement>(null);
     const [reason, setReason] = useState('');
     const [processing, setProcessing] = useState(false);
 
@@ -29,6 +30,7 @@ export default function RejectArticleDialog({
     useEffect(() => {
         if (open) {
             document.addEventListener('keydown', handleKeyDown);
+            dialogRef.current?.focus();
             return () => document.removeEventListener('keydown', handleKeyDown);
         }
     }, [open, handleKeyDown]);
@@ -61,10 +63,15 @@ export default function RejectArticleDialog({
             onClick={onClose}
         >
             <div
-                className="bg-cream-light border border-rule p-6 max-w-md w-full mx-4"
+                ref={dialogRef}
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="reject-dialog-title"
+                tabIndex={-1}
+                className="bg-cream-light border border-rule p-6 max-w-md w-full mx-4 focus:outline-none"
                 onClick={(e) => e.stopPropagation()}
             >
-                <h2 className="font-serif-display text-xl font-bold text-ink">
+                <h2 id="reject-dialog-title" className="font-serif-display text-xl font-bold text-ink">
                     Reject Article
                 </h2>
                 <p className="font-serif-display text-ink mt-2">{articleTitle}</p>
@@ -73,6 +80,7 @@ export default function RejectArticleDialog({
                     value={reason}
                     onChange={(e) => setReason(e.target.value)}
                     placeholder="Explain why this article was rejected..."
+                    aria-label="Rejection reason"
                     className="w-full mt-4 min-h-[100px] bg-cream border border-rule text-ink p-3 text-sm placeholder:text-ink-muted focus:outline-none focus:border-masthead resize-y"
                 />
 

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { router } from '@inertiajs/react';
+import { Head, router } from '@inertiajs/react';
 import { CheckCircle } from 'lucide-react';
 import AdminLayout from '@/Layouts/AdminLayout';
 import RejectArticleDialog from '@/Components/Admin/RejectArticleDialog';
@@ -18,6 +18,7 @@ export default function Pending({ articles }: PendingArticlesProps) {
 
     return (
         <AdminLayout>
+            <Head title="Pending Articles" />
             <div>
                 {/* Page header */}
                 <div className="flex items-center gap-3 mb-2">

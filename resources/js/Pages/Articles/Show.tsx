@@ -1,4 +1,4 @@
-import { Link, router } from '@inertiajs/react';
+import { Head, Link, router } from '@inertiajs/react';
 import { ArrowLeft, User, Calendar, Bookmark, BookmarkCheck } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import GuestLayout from '@/Layouts/GuestLayout';
@@ -13,6 +13,7 @@ interface ArticleShowProps {
 export default function Show({ article, isBookmarked }: ArticleShowProps) {
     return (
         <GuestLayout>
+            <Head title={article.title} />
             <article className="max-w-3xl mx-auto px-4 py-12">
                 <Link
                     href="/articles"

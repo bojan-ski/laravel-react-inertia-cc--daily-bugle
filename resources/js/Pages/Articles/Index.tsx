@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
-import { router } from '@inertiajs/react';
+import { Head, router } from '@inertiajs/react';
 import { Search } from 'lucide-react';
 import GuestLayout from '@/Layouts/GuestLayout';
 import ArticleCard from '@/Components/Articles/ArticleCard';
@@ -66,6 +66,7 @@ export default function Index({ articles, filters }: ArticlesIndexProps) {
 
     return (
         <GuestLayout>
+            <Head title="All Articles" />
             <section className="py-16">
                 <div className="max-w-7xl mx-auto px-4">
                     {/* Section header */}

@@ -7,7 +7,7 @@ export default function Login() {
         <AuthLayout>
             <Head title="Sign In" />
 
-            <h1 className="font-serif text-2xl font-bold text-ink text-center mb-6">
+            <h1 className="font-serif-display text-2xl font-bold text-ink text-center mb-6">
                 Sign In
             </h1>
 

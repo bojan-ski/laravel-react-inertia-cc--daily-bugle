@@ -7,7 +7,7 @@ export default function Register() {
         <AuthLayout>
             <Head title="Create Account" />
 
-            <h1 className="font-serif text-2xl font-bold text-ink text-center mb-6">
+            <h1 className="font-serif-display text-2xl font-bold text-ink text-center mb-6">
                 Create Account
             </h1>
 

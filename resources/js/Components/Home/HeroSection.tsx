@@ -1,8 +1,10 @@
-import { Link } from '@inertiajs/react';
+import { Link, usePage } from '@inertiajs/react';
 import { Newspaper } from 'lucide-react';
 import SectionDivider from '@/Components/SectionDivider';
+import type { SharedProps } from '@/types/shared';
 
 export default function HeroSection() {
+    const { auth } = usePage<SharedProps>().props;
     const today = new Date()
         .toLocaleDateString('en-US', {
             weekday: 'long',
@@ -51,12 +53,14 @@ export default function HeroSection() {
                             >
                                 Browse Articles
                             </Link>
-                            <Link
-                                href="/register"
-                                className="border border-ink text-ink uppercase tracking-wide text-sm font-medium px-6 py-3 hover:bg-ink hover:text-cream-light transition"
-                            >
-                                Create Account
-                            </Link>
+                            {!auth.user && (
+                                <Link
+                                    href="/register"
+                                    className="border border-ink text-ink uppercase tracking-wide text-sm font-medium px-6 py-3 hover:bg-ink hover:text-cream-light transition"
+                                >
+                                    Create Account
+                                </Link>
+                            )}
                         </div>
                     </div>
 

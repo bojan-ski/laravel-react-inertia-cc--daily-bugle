@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, router } from '@inertiajs/react';
+import { Head, Link, router } from '@inertiajs/react';
 import { FileText, Calendar, Trash2 } from 'lucide-react';
 import AuthorLayout from '@/Layouts/AuthorLayout';
 import StatusBadge from '@/Components/StatusBadge';
@@ -26,6 +26,7 @@ export default function Index({ articles }: AuthorArticlesProps) {
 
     return (
         <AuthorLayout>
+            <Head title="My Articles" />
             {/* Section header */}
             <div className="text-center mb-8">
                 <span className="text-xs uppercase tracking-widest text-ink-muted">

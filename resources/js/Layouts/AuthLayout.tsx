@@ -1,6 +1,5 @@
 import { type ReactNode } from 'react';
 import { Link } from '@inertiajs/react';
-import FlashMessage from '@/Components/FlashMessage';
 
 interface AuthLayoutProps {
     children: ReactNode;
@@ -9,7 +8,6 @@ interface AuthLayoutProps {
 export default function AuthLayout({ children }: AuthLayoutProps) {
     return (
         <div className="min-h-screen bg-cream flex items-center justify-center px-4">
-            <FlashMessage />
             <div className="w-full max-w-md">
                 <Link href="/" className="block text-center mb-8">
                     <span className="text-xs uppercase tracking-widest text-ink-muted">

@@ -27,7 +27,7 @@ export default function Navbar() {
                             All Articles
                         </Link>
                         <Link
-                            href="#"
+                            href="/about"
                             className="text-sm uppercase tracking-widest text-ink-light hover:text-ink transition"
                         >
                             About
@@ -121,7 +121,7 @@ export default function Navbar() {
                             All Articles
                         </Link>
                         <Link
-                            href="#"
+                            href="/about"
                             onClick={closeMenu}
                             className="text-sm uppercase tracking-widest text-ink-light hover:text-ink transition"
                         >
