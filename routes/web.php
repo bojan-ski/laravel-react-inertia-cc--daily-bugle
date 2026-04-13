@@ -12,10 +12,14 @@ use App\Http\Controllers\Auth\ResetPasswordController;
 use App\Http\Controllers\Author\ArticleController as AuthorArticleController;
 use App\Http\Controllers\BookmarkController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\Legal\PrivacyPolicyController;
+use App\Http\Controllers\Legal\TermsOfServiceController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/about', AboutController::class)->name('about');
+Route::get('/privacy-policy', PrivacyPolicyController::class)->name('privacy-policy');
+Route::get('/terms-of-service', TermsOfServiceController::class)->name('terms-of-service');
 Route::get('/articles', [ArticleController::class, 'index'])->name('articles.index');
 Route::get('/articles/{article:slug}', [ArticleController::class, 'show'])
     ->middleware('auth')

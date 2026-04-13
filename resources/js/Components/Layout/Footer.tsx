@@ -156,12 +156,12 @@ export default function Footer() {
                         &copy; {currentYear} The Daily Bugle. All Rights Reserved.
                     </span>
                     <div className="flex items-center gap-6">
-                        <a href="#" className="hover:text-ink transition">
+                        <Link href="/privacy-policy" className="hover:text-ink transition">
                             Privacy Policy
-                        </a>
-                        <a href="#" className="hover:text-ink transition">
+                        </Link>
+                        <Link href="/terms-of-service" className="hover:text-ink transition">
                             Terms of Service
-                        </a>
+                        </Link>
                     </div>
                 </div>
             </div>
