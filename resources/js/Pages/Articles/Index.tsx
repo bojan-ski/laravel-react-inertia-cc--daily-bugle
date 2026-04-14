@@ -67,7 +67,7 @@ export default function Index({ articles, filters }: ArticlesIndexProps) {
     return (
         <GuestLayout>
             <Head title="All Articles" />
-            <section className="py-16">
+            <section className="py-8 md:py-16">
                 <div className="max-w-7xl mx-auto px-4">
                     {/* Section header */}
                     <div className="text-center">

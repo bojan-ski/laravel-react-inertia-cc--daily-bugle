@@ -75,57 +75,64 @@ export default function Edit({ article }: EditArticleProps) {
 
             {!isPending && (
                 <form onSubmit={(e) => e.preventDefault()} className="space-y-6">
-                    <div>
-                        <label htmlFor="title" className="text-xs uppercase tracking-widest text-ink-muted mb-1.5 block">
-                            Title
-                        </label>
-                        <input
-                            id="title"
-                            type="text"
-                            value={data.title}
-                            onChange={(e) => setData('title', e.target.value)}
-                            className="bg-cream border border-rule text-ink px-4 py-2.5 w-full focus:border-ink-muted focus:outline-none font-serif text-lg"
-                            placeholder="Article title..."
-                            autoFocus
-                        />
-                        {errors.title && (
-                            <p className="text-status-rejected text-sm mt-1">{errors.title}</p>
-                        )}
-                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:items-stretch">
+                        {/* Left: Title + Excerpt */}
+                        <div className="space-y-6">
+                            <div>
+                                <label htmlFor="title" className="text-xs uppercase tracking-widest text-ink-muted mb-1.5 block">
+                                    Title
+                                </label>
+                                <input
+                                    id="title"
+                                    type="text"
+                                    value={data.title}
+                                    onChange={(e) => setData('title', e.target.value)}
+                                    className="bg-cream border border-rule text-ink px-4 py-2.5 w-full focus:border-ink-muted focus:outline-none font-serif text-lg"
+                                    placeholder="Article title..."
+                                    autoFocus
+                                />
+                                {errors.title && (
+                                    <p className="text-status-rejected text-sm mt-1">{errors.title}</p>
+                                )}
+                            </div>
 
-                    <div>
-                        <label htmlFor="excerpt" className="text-xs uppercase tracking-widest text-ink-muted mb-1.5 block">
-                            Excerpt
-                        </label>
-                        <textarea
-                            id="excerpt"
-                            value={data.excerpt}
-                            onChange={(e) => setData('excerpt', e.target.value)}
-                            rows={3}
-                            className="bg-cream border border-rule text-ink px-4 py-2.5 w-full text-sm focus:border-ink-muted focus:outline-none resize-y"
-                            placeholder="Brief summary (optional)..."
-                        />
-                        {errors.excerpt && (
-                            <p className="text-status-rejected text-sm mt-1">{errors.excerpt}</p>
-                        )}
-                    </div>
+                            <div>
+                                <label htmlFor="excerpt" className="text-xs uppercase tracking-widest text-ink-muted mb-1.5 block">
+                                    Excerpt
+                                </label>
+                                <textarea
+                                    id="excerpt"
+                                    value={data.excerpt}
+                                    onChange={(e) => setData('excerpt', e.target.value)}
+                                    rows={5}
+                                    className="bg-cream border border-rule text-ink px-4 py-2.5 w-full text-sm focus:border-ink-muted focus:outline-none resize-none"
+                                    placeholder="Brief summary (optional)..."
+                                />
+                                {errors.excerpt && (
+                                    <p className="text-status-rejected text-sm mt-1">{errors.excerpt}</p>
+                                )}
+                            </div>
+                        </div>
 
-                    <div>
-                        <label className="text-xs uppercase tracking-widest text-ink-muted mb-1.5 block">
-                            Featured Image
-                        </label>
-                        <ImageUpload
-                            value={data.featured_image}
-                            existingImage={data.remove_featured_image ? null : article.featuredImage}
-                            onChange={(file) => {
-                                setData('featured_image', file);
-                                if (file) {
-                                    setData('remove_featured_image', false);
-                                }
-                            }}
-                            onRemove={handleRemoveImage}
-                            error={errors.featured_image}
-                        />
+                        {/* Right: Featured Image */}
+                        <div className="flex flex-col">
+                            <label className="text-xs uppercase tracking-widest text-ink-muted mb-1.5 block">
+                                Featured Image
+                            </label>
+                            <ImageUpload
+                                value={data.featured_image}
+                                existingImage={data.remove_featured_image ? null : article.featuredImage}
+                                onChange={(file) => {
+                                    setData('featured_image', file);
+                                    if (file) {
+                                        setData('remove_featured_image', false);
+                                    }
+                                }}
+                                onRemove={handleRemoveImage}
+                                error={errors.featured_image}
+                                fillHeight
+                            />
+                        </div>
                     </div>
 
                     <div>

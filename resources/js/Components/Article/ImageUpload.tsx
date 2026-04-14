@@ -7,9 +7,10 @@ interface ImageUploadProps {
     onChange: (file: File | null) => void;
     onRemove?: () => void;
     error?: string;
+    fillHeight?: boolean;
 }
 
-export default function ImageUpload({ value, existingImage, onChange, onRemove, error }: ImageUploadProps) {
+export default function ImageUpload({ value, existingImage, onChange, onRemove, error, fillHeight = false }: ImageUploadProps) {
     const inputRef = useRef<HTMLInputElement>(null);
     const [preview, setPreview] = useState<string | null>(null);
     const [isDragging, setIsDragging] = useState(false);
@@ -64,13 +65,13 @@ export default function ImageUpload({ value, existingImage, onChange, onRemove, 
     }
 
     return (
-        <div>
+        <div className={fillHeight ? 'flex flex-col' : ''}>
             <div
                 onClick={() => inputRef.current?.click()}
                 onDragOver={handleDragOver}
                 onDragLeave={handleDragLeave}
                 onDrop={handleDrop}
-                className={`border border-dashed p-4 text-center cursor-pointer transition ${
+                className={`border border-dashed text-center cursor-pointer transition flex flex-col items-center justify-center ${fillHeight ? 'max-h-125' : 'p-4'} ${
                     error
                         ? 'border-status-rejected'
                         : isDragging
@@ -87,15 +88,13 @@ export default function ImageUpload({ value, existingImage, onChange, onRemove, 
                 />
 
                 {displayImage ? (
-                    <div className="relative">
-                        <img
-                            src={displayImage}
-                            alt="Featured image preview"
-                            className="max-h-48 object-cover w-full"
-                        />
-                    </div>
+                    <img
+                        src={displayImage}
+                        alt="Featured image preview"
+                        className={fillHeight ? 'w-full h-full object-contain' : 'max-h-48 object-cover w-full'}
+                    />
                 ) : (
-                    <div className="py-8">
+                    <div className={fillHeight ? '' : 'py-8'}>
                         <ImagePlus className="size-10 text-ink-muted mx-auto mb-3" />
                         <p className="text-sm text-ink-muted">
                             Click or drag to upload

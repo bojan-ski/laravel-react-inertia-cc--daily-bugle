@@ -15,10 +15,10 @@ export default function HeroSection() {
         .toUpperCase();
 
     return (
-        <section className="bg-cream-light py-16">
+        <section className="bg-cream-light py-8 md:py-16">
             <div className="max-w-7xl mx-auto px-4">
                 {/* Date line */}
-                <div className="flex items-center gap-4 mb-12">
+                <div className="flex items-center gap-4 mb-6 md:mb-12">
                     <div className="flex-1 border-t border-rule" />
                     <span className="text-sm uppercase tracking-widest text-ink-muted">
                         {today}
@@ -46,17 +46,17 @@ export default function HeroSection() {
                             community informed.
                         </p>
 
-                        <div className="flex gap-4 mt-8">
+                        <div className="flex flex-col sm:flex-row gap-3 mt-6 md:mt-8">
                             <Link
                                 href="/articles"
-                                className="bg-masthead text-cream-light uppercase tracking-wide text-sm font-medium px-6 py-3 hover:bg-highlight transition"
+                                className="bg-masthead text-cream-light uppercase tracking-wide text-sm font-medium px-6 py-3 hover:bg-highlight transition text-center"
                             >
                                 Browse Articles
                             </Link>
                             {!auth.user && (
                                 <Link
                                     href="/register"
-                                    className="border border-ink text-ink uppercase tracking-wide text-sm font-medium px-6 py-3 hover:bg-ink hover:text-cream-light transition"
+                                    className="border border-ink text-ink uppercase tracking-wide text-sm font-medium px-6 py-3 hover:bg-ink hover:text-cream-light transition text-center"
                                 >
                                     Create Account
                                 </Link>

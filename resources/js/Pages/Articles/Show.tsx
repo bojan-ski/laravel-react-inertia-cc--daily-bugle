@@ -14,7 +14,7 @@ export default function Show({ article, isBookmarked }: ArticleShowProps) {
     return (
         <GuestLayout>
             <Head title={article.title} />
-            <article className="max-w-3xl mx-auto px-4 py-12">
+            <article className="max-w-3xl mx-auto px-4 py-6 md:py-12">
                 <Link
                     href="/articles"
                     className="inline-flex items-center gap-2 text-sm uppercase tracking-widest text-ink-muted hover:text-ink transition"
@@ -29,7 +29,7 @@ export default function Show({ article, isBookmarked }: ArticleShowProps) {
                     {article.title}
                 </h1>
 
-                <div className="flex items-center gap-2 text-sm uppercase tracking-widest text-ink-muted mt-4">
+                <div className="flex flex-wrap items-center gap-2 text-sm uppercase tracking-widest text-ink-muted mt-4">
                     <span className="flex items-center gap-1.5">
                         <User className="size-3.5" />
                         {article.author}
