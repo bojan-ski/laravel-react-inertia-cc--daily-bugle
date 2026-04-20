@@ -39,7 +39,7 @@ export default function HeroSection() {
                             Your Trusted Source for News That Matters
                         </h1>
 
-                        <p className="font-serif-body text-ink-light text-lg leading-relaxed mt-6 max-w-xl">
+                        <p className="font-serif-body text-ink-light text-base sm:text-lg leading-relaxed mt-6 max-w-xl">
                             For nearly a century, The Daily Bugle has delivered honest,
                             compelling journalism to readers across the nation. We believe
                             in the power of truth and the importance of keeping our
@@ -49,14 +49,14 @@ export default function HeroSection() {
                         <div className="flex flex-col sm:flex-row gap-3 mt-6 md:mt-8">
                             <Link
                                 href="/articles"
-                                className="bg-masthead text-cream-light uppercase tracking-wide text-sm font-medium px-6 py-3 hover:bg-highlight transition text-center"
+                                className="bg-masthead text-cream-light uppercase tracking-wide text-sm font-medium px-4 py-2 sm:px-6 sm:py-3 hover:bg-highlight transition text-center"
                             >
                                 Browse Articles
                             </Link>
                             {!auth.user && (
                                 <Link
                                     href="/register"
-                                    className="border border-ink text-ink uppercase tracking-wide text-sm font-medium px-6 py-3 hover:bg-ink hover:text-cream-light transition text-center"
+                                    className="border border-ink text-ink uppercase tracking-wide text-sm font-medium px-4 py-2 sm:px-6 sm:py-3 hover:bg-ink hover:text-cream-light transition text-center"
                                 >
                                     Create Account
                                 </Link>
@@ -66,7 +66,7 @@ export default function HeroSection() {
 
                     {/* Right column — Quote card */}
                     <div className="md:col-span-2 border border-rule p-8 md:p-10">
-                        <p className="font-serif-display text-xl md:text-2xl italic text-ink leading-relaxed">
+                        <p className="font-serif-display text-lg md:text-2xl italic text-ink leading-relaxed">
                             &ldquo;A free press is the unsleeping guardian of every other right.&rdquo;
                         </p>
                         <p className="text-sm uppercase tracking-widest text-ink-muted mt-6 text-center">

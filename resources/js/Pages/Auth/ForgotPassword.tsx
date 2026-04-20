@@ -10,7 +10,7 @@ export default function ForgotPassword() {
         <AuthLayout>
             <Head title="Forgot Password" />
 
-            <h1 className="font-serif-display text-2xl font-bold text-ink text-center mb-4">
+            <h1 className="font-serif-display text-xl sm:text-2xl font-bold text-ink text-center mb-4">
                 Forgot Password
             </h1>
 
@@ -47,7 +47,7 @@ export default function ForgotPassword() {
                         <button
                             type="submit"
                             disabled={processing}
-                            className="w-full bg-masthead text-cream-light uppercase tracking-wide text-sm px-6 py-3 hover:bg-highlight transition disabled:opacity-50"
+                            className="w-full bg-masthead text-cream-light uppercase tracking-wide text-sm px-4 py-2.5 sm:px-6 sm:py-3 hover:bg-highlight transition disabled:opacity-50"
                         >
                             {processing ? 'Sending...' : 'Send Reset Link'}
                         </button>

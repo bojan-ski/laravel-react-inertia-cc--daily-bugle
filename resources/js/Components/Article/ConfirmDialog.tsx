@@ -56,7 +56,7 @@ export default function ConfirmDialog({
                 className="bg-cream-light border border-rule p-6 max-w-md w-full mx-4 focus:outline-none"
                 onClick={(e) => e.stopPropagation()}
             >
-                <h2 id="confirm-dialog-title" className="font-serif-display text-xl font-bold text-ink">
+                <h2 id="confirm-dialog-title" className="font-serif-display text-lg sm:text-xl font-bold text-ink">
                     {title}
                 </h2>
                 <p className="text-ink-light text-sm mt-2">{message}</p>
@@ -65,7 +65,7 @@ export default function ConfirmDialog({
                         type="button"
                         onClick={onClose}
                         disabled={processing}
-                        className="border border-ink text-ink uppercase tracking-wide text-sm px-6 py-2.5 hover:opacity-90 transition disabled:opacity-50"
+                        className="border border-ink text-ink uppercase tracking-wide text-sm px-4 py-2 sm:px-6 sm:py-2.5 hover:opacity-90 transition disabled:opacity-50"
                     >
                         CANCEL
                     </button>
@@ -73,7 +73,7 @@ export default function ConfirmDialog({
                         type="button"
                         onClick={onConfirm}
                         disabled={processing}
-                        className="bg-status-rejected text-cream-light uppercase tracking-wide text-sm px-6 py-2.5 hover:opacity-90 transition disabled:opacity-50"
+                        className="bg-status-rejected text-cream-light uppercase tracking-wide text-sm px-4 py-2 sm:px-6 sm:py-2.5 hover:opacity-90 transition disabled:opacity-50"
                     >
                         {processing ? (processingLabel ?? `${confirmLabel}...`) : confirmLabel}
                     </button>

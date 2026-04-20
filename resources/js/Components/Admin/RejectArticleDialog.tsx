@@ -71,7 +71,7 @@ export default function RejectArticleDialog({
                 className="bg-cream-light border border-rule p-6 max-w-md w-full mx-4 focus:outline-none"
                 onClick={(e) => e.stopPropagation()}
             >
-                <h2 id="reject-dialog-title" className="font-serif-display text-xl font-bold text-ink">
+                <h2 id="reject-dialog-title" className="font-serif-display text-lg sm:text-xl font-bold text-ink">
                     Reject Article
                 </h2>
                 <p className="font-serif-display text-ink mt-2">{articleTitle}</p>
@@ -89,7 +89,7 @@ export default function RejectArticleDialog({
                         type="button"
                         onClick={onClose}
                         disabled={processing}
-                        className="border border-ink text-ink uppercase tracking-wide text-sm px-6 py-2.5 hover:opacity-90 transition disabled:opacity-50"
+                        className="border border-ink text-ink uppercase tracking-wide text-sm px-4 py-2 sm:px-6 sm:py-2.5 hover:opacity-90 transition disabled:opacity-50"
                     >
                         CANCEL
                     </button>
@@ -97,7 +97,7 @@ export default function RejectArticleDialog({
                         type="button"
                         onClick={handleSubmit}
                         disabled={processing || reason.trim().length === 0}
-                        className="bg-status-rejected text-cream-light uppercase tracking-wide text-sm px-6 py-2.5 hover:opacity-90 transition disabled:opacity-50"
+                        className="bg-status-rejected text-cream-light uppercase tracking-wide text-sm px-4 py-2 sm:px-6 sm:py-2.5 hover:opacity-90 transition disabled:opacity-50"
                     >
                         {processing ? 'REJECTING...' : 'REJECT'}
                     </button>

@@ -45,7 +45,7 @@ export default function Pending({ articles }: PendingArticlesProps) {
                                         />
                                     )}
                                     <div className="min-w-0 flex-1">
-                                <h2 className="font-serif-display text-xl font-bold text-ink">
+                                <h2 className="font-serif-display text-lg sm:text-xl font-bold text-ink">
                                     {article.title}
                                 </h2>
                                 {article.excerpt && (
@@ -60,14 +60,14 @@ export default function Pending({ articles }: PendingArticlesProps) {
                                     <button
                                         type="button"
                                         onClick={() => handleApprove(article.id)}
-                                        className="bg-status-approved text-cream-light uppercase tracking-wide text-xs font-medium px-5 py-2 hover:opacity-90 transition"
+                                        className="bg-status-approved text-cream-light uppercase tracking-wide text-xs font-medium px-3 py-1.5 sm:px-5 sm:py-2 hover:opacity-90 transition"
                                     >
                                         APPROVE
                                     </button>
                                     <button
                                         type="button"
                                         onClick={() => setRejectingArticle(article)}
-                                        className="border border-status-rejected text-status-rejected uppercase tracking-wide text-xs font-medium px-5 py-2 hover:bg-status-rejected hover:text-cream-light transition"
+                                        className="border border-status-rejected text-status-rejected uppercase tracking-wide text-xs font-medium px-3 py-1.5 sm:px-5 sm:py-2 hover:bg-status-rejected hover:text-cream-light transition"
                                     >
                                         REJECT
                                     </button>

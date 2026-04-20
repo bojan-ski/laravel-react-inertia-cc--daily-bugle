@@ -83,7 +83,7 @@ export default function Navbar() {
                                 )}
                                 <button
                                     onClick={handleLogout}
-                                    className="flex items-center gap-1.5 border border-ink text-ink text-sm uppercase tracking-wide px-4 py-1.5 hover:bg-ink hover:text-cream-light transition"
+                                    className="flex items-center gap-1.5 border border-ink text-ink text-sm uppercase tracking-wide px-3 py-1 sm:px-4 sm:py-1.5 hover:bg-ink hover:text-cream-light transition"
                                 >
                                     <LogOut className="size-4" />
                                     Sign Out
@@ -92,7 +92,7 @@ export default function Navbar() {
                         ) : (
                             <Link
                                 href="/login"
-                                className="flex items-center gap-1.5 border border-ink text-ink text-sm uppercase tracking-wide px-4 py-1.5 hover:bg-ink hover:text-cream-light transition"
+                                className="flex items-center gap-1.5 border border-ink text-ink text-sm uppercase tracking-wide px-3 py-1 sm:px-4 sm:py-1.5 hover:bg-ink hover:text-cream-light transition"
                             >
                                 <User className="size-4" />
                                 Sign In
@@ -134,7 +134,7 @@ export default function Navbar() {
                         <Link
                             href="/articles"
                             onClick={closeMenu}
-                            className="flex items-center gap-1.5 text-sm uppercase tracking-widest text-ink-light hover:text-ink transition"
+                            className="flex items-center gap-1.5 text-xs uppercase tracking-widest text-ink-light hover:text-ink transition"
                         >
                             <Newspaper className="size-4" />
                             All Articles
@@ -142,7 +142,7 @@ export default function Navbar() {
                         <Link
                             href="/about"
                             onClick={closeMenu}
-                            className="flex items-center gap-1.5 text-sm uppercase tracking-widest text-ink-light hover:text-ink transition"
+                            className="flex items-center gap-1.5 text-xs uppercase tracking-widest text-ink-light hover:text-ink transition"
                         >
                             <Info className="size-4" />
                             About
@@ -151,7 +151,7 @@ export default function Navbar() {
                             <Link
                                 href="/bookmarks"
                                 onClick={closeMenu}
-                                className="flex items-center gap-1.5 text-sm uppercase tracking-widest text-ink-light hover:text-ink transition"
+                                className="flex items-center gap-1.5 text-xs uppercase tracking-widest text-ink-light hover:text-ink transition"
                             >
                                 <Bookmark className="size-4" />
                                 Bookmarks
@@ -161,7 +161,7 @@ export default function Navbar() {
                             <Link
                                 href={dashboardPath}
                                 onClick={closeMenu}
-                                className="flex items-center gap-1.5 text-sm uppercase tracking-widest text-ink-light hover:text-ink transition"
+                                className="flex items-center gap-1.5 text-xs uppercase tracking-widest text-ink-light hover:text-ink transition"
                             >
                                 <LayoutDashboard className="size-4" />
                                 Dashboard
@@ -169,12 +169,12 @@ export default function Navbar() {
                         )}
                         {auth.user ? (
                             <>
-                                <span className="text-sm uppercase tracking-wide text-ink">
+                                <span className="text-xs uppercase tracking-wide text-ink">
                                     {auth.user.name}
                                 </span>
                                 <button
                                     onClick={() => { handleLogout(); closeMenu(); }}
-                                    className="flex items-center gap-1.5 border border-ink text-ink text-sm uppercase tracking-wide px-4 py-1.5 hover:bg-ink hover:text-cream-light transition w-fit"
+                                    className="flex items-center gap-1.5 border border-ink text-ink text-xs uppercase tracking-wide px-3 py-1 hover:bg-ink hover:text-cream-light transition w-fit"
                                 >
                                     <LogOut className="size-4" />
                                     Sign Out
@@ -184,7 +184,7 @@ export default function Navbar() {
                             <Link
                                 href="/login"
                                 onClick={closeMenu}
-                                className="flex items-center gap-1.5 border border-ink text-ink text-sm uppercase tracking-wide px-4 py-1.5 hover:bg-ink hover:text-cream-light transition w-fit"
+                                className="flex items-center gap-1.5 border border-ink text-ink text-xs uppercase tracking-wide px-3 py-1 hover:bg-ink hover:text-cream-light transition w-fit"
                             >
                                 <User className="size-4" />
                                 Sign In

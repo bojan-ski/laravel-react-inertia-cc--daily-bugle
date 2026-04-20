@@ -78,7 +78,7 @@ export default function Index({ articles, filters }: ArticlesIndexProps) {
                             </span>
                             <div className="flex-1 border-t border-rule" />
                         </div>
-                        <h2 className="font-serif-display text-3xl font-bold text-ink mt-4">
+                        <h2 className="font-serif-display text-2xl sm:text-3xl font-bold text-ink mt-4">
                             The Full Archive
                         </h2>
                     </div>
@@ -115,7 +115,7 @@ export default function Index({ articles, filters }: ArticlesIndexProps) {
                         </div>
                     ) : (
                         <div className="text-center py-12">
-                            <p className="text-ink-muted font-serif-body text-lg">
+                            <p className="text-ink-muted font-serif-body text-base sm:text-lg">
                                 No articles found.
                             </p>
                             {filters.search && (

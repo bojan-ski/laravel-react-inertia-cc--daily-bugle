@@ -44,7 +44,7 @@ export default function Create() {
                                 type="text"
                                 value={data.title}
                                 onChange={(e) => setData('title', e.target.value)}
-                                className="bg-cream border border-rule text-ink px-4 py-2.5 w-full focus:border-ink-muted focus:outline-none font-serif text-lg"
+                                className="bg-cream border border-rule text-ink px-4 py-2.5 w-full focus:border-ink-muted focus:outline-none font-serif text-base sm:text-lg"
                                 placeholder="Article title..."
                                 autoFocus
                             />
@@ -102,7 +102,7 @@ export default function Create() {
                         type="button"
                         onClick={() => handleSubmit(false)}
                         disabled={processing}
-                        className="border border-ink text-ink uppercase tracking-wide text-sm px-6 py-3 hover:bg-cream-dark transition disabled:opacity-50"
+                        className="border border-ink text-ink uppercase tracking-wide text-sm px-4 py-2 sm:px-6 sm:py-3 hover:bg-cream-dark transition disabled:opacity-50"
                     >
                         {processing && !data.submit_for_approval ? 'Saving...' : 'Save as Draft'}
                     </button>
@@ -110,7 +110,7 @@ export default function Create() {
                         type="button"
                         onClick={() => handleSubmit(true)}
                         disabled={processing}
-                        className="bg-masthead text-cream-light uppercase tracking-wide text-sm px-6 py-3 hover:bg-highlight transition disabled:opacity-50"
+                        className="bg-masthead text-cream-light uppercase tracking-wide text-sm px-4 py-2 sm:px-6 sm:py-3 hover:bg-highlight transition disabled:opacity-50"
                     >
                         {processing && data.submit_for_approval ? 'Submitting...' : 'Submit for Approval'}
                     </button>

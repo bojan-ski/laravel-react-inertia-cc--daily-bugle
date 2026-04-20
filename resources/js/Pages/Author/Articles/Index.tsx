@@ -46,7 +46,7 @@ export default function Index({ articles }: AuthorArticlesProps) {
                     </p>
                     <Link
                         href="/author/articles/create"
-                        className="inline-block bg-masthead text-cream-light text-sm uppercase tracking-wide px-6 py-3 hover:opacity-90 transition"
+                        className="inline-block bg-masthead text-cream-light text-sm uppercase tracking-wide px-4 py-2 sm:px-6 sm:py-3 hover:opacity-90 transition"
                     >
                         Write Your First Article
                     </Link>
@@ -75,7 +75,7 @@ export default function Index({ articles }: AuthorArticlesProps) {
                                     <div className="min-w-0 flex-1">
                                     <Link
                                         href={`/author/articles/${article.id}/edit`}
-                                        className="font-serif-display text-lg font-bold text-ink hover:text-highlight transition"
+                                        className="font-serif-display text-base sm:text-lg font-bold text-ink hover:text-highlight transition"
                                     >
                                         {article.title}
                                     </Link>

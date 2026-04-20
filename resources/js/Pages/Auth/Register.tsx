@@ -7,7 +7,7 @@ export default function Register() {
         <AuthLayout>
             <Head title="Create Account" />
 
-            <h1 className="font-serif-display text-2xl font-bold text-ink text-center mb-6">
+            <h1 className="font-serif-display text-xl sm:text-2xl font-bold text-ink text-center mb-6">
                 Create Account
             </h1>
 
@@ -79,7 +79,7 @@ export default function Register() {
                         <button
                             type="submit"
                             disabled={processing}
-                            className="w-full bg-masthead text-cream-light uppercase tracking-wide text-sm px-6 py-3 hover:bg-highlight transition disabled:opacity-50"
+                            className="w-full bg-masthead text-cream-light uppercase tracking-wide text-sm px-4 py-2.5 sm:px-6 sm:py-3 hover:bg-highlight transition disabled:opacity-50"
                         >
                             {processing ? 'Creating Account...' : 'Create Account'}
                         </button>

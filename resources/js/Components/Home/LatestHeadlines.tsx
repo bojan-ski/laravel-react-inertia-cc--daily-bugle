@@ -20,7 +20,7 @@ export default function LatestHeadlines({ articles }: LatestHeadlinesProps) {
                         </span>
                         <div className="flex-1 border-t border-rule" />
                     </div>
-                    <h2 className="font-serif-display text-3xl font-bold text-ink mt-4">
+                    <h2 className="font-serif-display text-2xl sm:text-3xl font-bold text-ink mt-4">
                         Fresh From the Press
                     </h2>
                 </div>
@@ -42,7 +42,7 @@ export default function LatestHeadlines({ articles }: LatestHeadlinesProps) {
                 <div className="mt-10 text-center">
                     <Link
                         href="/articles"
-                        className="border border-ink text-ink uppercase tracking-wide text-sm font-medium px-8 py-3 hover:bg-ink hover:text-cream-light transition inline-flex items-center gap-2"
+                        className="border border-ink text-ink uppercase tracking-wide text-sm font-medium px-5 py-2 sm:px-8 sm:py-3 hover:bg-ink hover:text-cream-light transition inline-flex items-center gap-2"
                     >
                         View All Articles
                         <ArrowRight className="size-4" />

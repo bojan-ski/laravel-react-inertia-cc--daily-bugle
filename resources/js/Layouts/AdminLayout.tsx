@@ -31,7 +31,7 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
                                 <Link
                                     key={href}
                                     href={href}
-                                    className={`flex items-center gap-1.5 text-sm ${
+                                    className={`flex items-center gap-1.5 text-xs sm:text-sm ${
                                         isActive
                                             ? 'text-ink font-medium border-b-2 border-masthead pb-1'
                                             : 'text-ink-light hover:text-ink'

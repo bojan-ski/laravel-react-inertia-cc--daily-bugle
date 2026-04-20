@@ -17,7 +17,7 @@ export default function ArticleCard({ title, excerpt, author, date, slug, featur
             )}
 
             <div className="p-6">
-                <h3 className="font-serif-display text-xl font-bold text-ink leading-snug">
+                <h3 className="font-serif-display text-lg sm:text-xl font-bold text-ink leading-snug">
                     <Link href={`/articles/${slug}`} className="hover:text-highlight transition">
                         {title}
                     </Link>
