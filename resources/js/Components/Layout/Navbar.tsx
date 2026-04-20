@@ -128,8 +128,7 @@ export default function Navbar() {
             </div>
 
             {/* Mobile menu dropdown */}
-            {isOpen && (
-                <div className="md:hidden border-t border-rule bg-cream-light">
+            <div className={`md:hidden overflow-hidden transition-all duration-300 ease-in-out ${isOpen ? 'max-h-96 border-t border-rule' : 'max-h-0'} bg-cream-light`}>
                     <div className="max-w-7xl mx-auto px-4 py-4 flex flex-col gap-4">
                         <Link
                             href="/articles"
@@ -191,8 +190,7 @@ export default function Navbar() {
                             </Link>
                         )}
                     </div>
-                </div>
-            )}
+            </div>
         </nav>
     );
 }
