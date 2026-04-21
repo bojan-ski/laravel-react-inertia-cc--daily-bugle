@@ -3,15 +3,15 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Actions\Admin\CreateAuthorAccount;
+use App\Actions\Admin\DeleteAuthorAccount;
+use App\Actions\Admin\SuspendAuthorAccount;
+use App\Actions\Admin\UnsuspendAuthorAccount;
 use App\Enums\UserRole;
 use App\Enums\UserStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\CreateAuthorRequest;
-use App\Mail\AuthorDeletedMail;
-use App\Mail\AuthorSuspendedMail;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Support\Facades\Mail;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -48,38 +48,31 @@ class AuthorController extends Controller
             ->with('success', "Author account created. Credentials sent to {$user->email}.");
     }
 
-    public function suspend(User $author): RedirectResponse
+    public function suspend(User $author, SuspendAuthorAccount $action): RedirectResponse
     {
         abort_unless($author->role === UserRole::Author, 404);
         abort_unless($author->status === UserStatus::Active, 409);
 
-        $author->update(['status' => UserStatus::Suspended]);
-
-        Mail::to($author->email)->send(new AuthorSuspendedMail($author->name));
+        $action->handle($author);
 
         return back()->with('success', 'Author suspended. Notification sent.');
     }
 
-    public function unsuspend(User $author): RedirectResponse
+    public function unsuspend(User $author, UnsuspendAuthorAccount $action): RedirectResponse
     {
         abort_unless($author->role === UserRole::Author, 404);
         abort_unless($author->status === UserStatus::Suspended, 409);
 
-        $author->update(['status' => UserStatus::Active]);
+        $action->handle($author);
 
         return back()->with('success', 'Author account reactivated.');
     }
 
-    public function destroy(User $author): RedirectResponse
+    public function destroy(User $author, DeleteAuthorAccount $action): RedirectResponse
     {
         abort_unless($author->role === UserRole::Author, 404);
 
-        $name = $author->name;
-        $email = $author->email;
-
-        Mail::to($email)->send(new AuthorDeletedMail($name));
-
-        $author->delete();
+        $action->handle($author);
 
         return redirect()->route('admin.authors.index')
             ->with('success', 'Author account and all associated articles deleted. Notification sent.');
