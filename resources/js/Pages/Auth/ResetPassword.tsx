@@ -1,5 +1,7 @@
 import { Head, Form } from '@inertiajs/react';
 import AuthLayout from '@/Layouts/AuthLayout';
+import FormField from '@/Components/Form/FormField';
+import SubmitButton from '@/Components/Form/SubmitButton';
 import type { ResetPasswordForm } from '@/types/form';
 
 interface ResetPasswordProps {
@@ -21,63 +23,38 @@ export default function ResetPassword({ token, email }: ResetPasswordProps) {
                     <>
                         <input type="hidden" name="token" value={token} />
 
-                        <div className="mb-4">
-                            <label htmlFor="email" className="text-xs uppercase tracking-widest text-ink-muted mb-1.5 block">
-                                Email Address
-                            </label>
-                            <input
-                                id="email"
-                                type="email"
-                                name="email"
-                                defaultValue={email}
-                                readOnly
-                                className="bg-cream-dark border border-rule text-ink-muted px-4 py-2.5 w-full text-sm cursor-not-allowed"
-                            />
-                            {errors.email && (
-                                <p className="text-status-rejected text-sm mt-1">{errors.email}</p>
-                            )}
-                        </div>
+                        <FormField
+                            id="email"
+                            label="Email Address"
+                            type="email"
+                            defaultValue={email}
+                            readOnly
+                            error={errors.email}
+                        />
 
-                        <div className="mb-4">
-                            <label htmlFor="password" className="text-xs uppercase tracking-widest text-ink-muted mb-1.5 block">
-                                New Password
-                            </label>
-                            <input
-                                id="password"
-                                type="password"
-                                name="password"
-                                className="bg-cream border border-rule text-ink px-4 py-2.5 w-full text-sm focus:border-ink-muted focus:outline-none"
-                                autoComplete="new-password"
-                                autoFocus
-                            />
-                            {errors.password && (
-                                <p className="text-status-rejected text-sm mt-1">{errors.password}</p>
-                            )}
-                        </div>
+                        <FormField
+                            id="password"
+                            label="New Password"
+                            type="password"
+                            autoComplete="new-password"
+                            autoFocus
+                            error={errors.password}
+                        />
 
-                        <div className="mb-6">
-                            <label htmlFor="password_confirmation" className="text-xs uppercase tracking-widest text-ink-muted mb-1.5 block">
-                                Confirm Password
-                            </label>
-                            <input
-                                id="password_confirmation"
-                                type="password"
-                                name="password_confirmation"
-                                className="bg-cream border border-rule text-ink px-4 py-2.5 w-full text-sm focus:border-ink-muted focus:outline-none"
-                                autoComplete="new-password"
-                            />
-                            {errors.password_confirmation && (
-                                <p className="text-status-rejected text-sm mt-1">{errors.password_confirmation}</p>
-                            )}
-                        </div>
+                        <FormField
+                            id="password_confirmation"
+                            label="Confirm Password"
+                            type="password"
+                            autoComplete="new-password"
+                            wrapperClassName="mb-6"
+                            error={errors.password_confirmation}
+                        />
 
-                        <button
-                            type="submit"
-                            disabled={processing}
-                            className="w-full bg-masthead text-cream-light uppercase tracking-wide text-sm px-4 py-2.5 sm:px-6 sm:py-3 hover:bg-highlight transition disabled:opacity-50"
-                        >
-                            {processing ? 'Resetting...' : 'Reset Password'}
-                        </button>
+                        <SubmitButton
+                            processing={processing}
+                            label="Reset Password"
+                            processingLabel="Resetting..."
+                        />
                     </>
                 )}
             </Form>

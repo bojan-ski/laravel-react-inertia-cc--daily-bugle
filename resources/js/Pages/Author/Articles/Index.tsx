@@ -4,6 +4,7 @@ import { FileText, Calendar, Trash2 } from 'lucide-react';
 import AuthorLayout from '@/Layouts/AuthorLayout';
 import StatusBadge from '@/Components/Global/StatusBadge';
 import ConfirmDialog from '@/Components/Article/ConfirmDialog';
+import PageHeader from '@/Components/Global/PageHeader';
 import type { AuthorArticle } from '@/types/article';
 
 interface AuthorArticlesProps {
@@ -27,15 +28,10 @@ export default function Index({ articles }: AuthorArticlesProps) {
     return (
         <AuthorLayout>
             <Head title="My Articles" />
-            {/* Section header */}
-            <div className="text-center mb-8">
-                <span className="text-xs uppercase tracking-widest text-ink-muted">
-                    ── My Articles ──
-                </span>
-                <p className="text-sm text-ink-light mt-1">
-                    {articles.length} {articles.length === 1 ? 'article' : 'articles'}
-                </p>
-            </div>
+            <PageHeader label="My Articles" className="mb-2" />
+            <p className="text-sm text-ink-light text-center mb-8">
+                {articles.length} {articles.length === 1 ? 'article' : 'articles'}
+            </p>
 
             {articles.length === 0 ? (
                 /* Empty state */

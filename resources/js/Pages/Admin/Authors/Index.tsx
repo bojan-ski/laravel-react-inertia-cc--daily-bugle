@@ -4,6 +4,7 @@ import { Users, Plus, ShieldOff, ShieldCheck, Trash2 } from 'lucide-react';
 import AdminLayout from '@/Layouts/AdminLayout';
 import StatusBadge from '@/Components/Global/StatusBadge';
 import ConfirmDialog from '@/Components/Article/ConfirmDialog';
+import PageHeader from '@/Components/Global/PageHeader';
 import { type Author } from '@/types/admin';
 
 interface AuthorsIndexProps {
@@ -48,16 +49,7 @@ export default function Index({ authors }: AuthorsIndexProps) {
         <AdminLayout>
             <Head title="Author Management" />
             <div>
-                {/* Page header */}
-                <div className="flex items-center justify-between mb-2">
-                    <div className="flex items-center gap-3 flex-1">
-                        <span className="flex-1 border-t border-rule" />
-                        <h1 className="text-xs uppercase tracking-widest text-ink-muted">
-                            Author Management
-                        </h1>
-                        <span className="flex-1 border-t border-rule" />
-                    </div>
-                </div>
+                <PageHeader label="Author Management" className="mb-2" />
                 <div className="flex items-center justify-between mb-8">
                     <p className="text-sm text-ink-light">
                         {authors.length} {authors.length === 1 ? 'author' : 'authors'}

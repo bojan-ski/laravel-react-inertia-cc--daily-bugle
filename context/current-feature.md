@@ -2,19 +2,23 @@
 
 ## Status
 
-In Progress — Backend Refactor
+In Progress — Frontend Refactor
 
 ## Goals
 
-Deduplicate backend code found by refactor-scanner:
-- `Article::toCardArray()` helper used by Home/Articles/Bookmarks controllers
-- `ImageService` — decode uploaded file once instead of twice (keep both sizes)
-- Docblock on `Admin/ArticleService` explaining why the wrapper exists
+Deduplicate frontend code found by refactor-scanner:
+- `PageHeader` component — rule+label pattern in 7 pages
+- `FormField` component — label+input+error pattern across auth + admin pages
+- `SubmitButton` component — primary form button across 5 pages
+- `ContentPageLayout` component — About + Legal pages shell
+- `ArticleFormFields` component — shared between Author Create/Edit
+- `DashboardLayout` layout — extract, make AdminLayout/AuthorLayout thin wrappers
+- `DialogShell` component — shared modal scaffold for ConfirmDialog + RejectArticleDialog
 
 ## Notes
 
-- Inline validation in `Admin/ArticleController::reject` left as-is (user decision — single rule, low value to extract)
-- `abort_unless($author->role === UserRole::Author, 404)` guard in `Admin/AuthorController` and `isPending()` guard in `Admin/ArticleController` left inline (user decision — small, localized)
+- `*Props` interfaces remain inline in their page/component files (user convention)
+- SectionDivider label extension and inline interface move (scanner findings #12 and #5) deferred — not in this pass
 
 ## History
 
@@ -41,3 +45,4 @@ Deduplicate backend code found by refactor-scanner:
 - **Article Status Workflow** (2026-04-09) — Shared ArticleService with transition() method as single source of truth for valid status changes, InvalidStatusTransitionException with Inertia-friendly rendering, Admin/Author services refactored to delegate to transition(), valid transition enforcement (draft→pending, pending→approved/rejected, rejected→pending/draft), approved→pending on edit (re-approval required), policy split (view for edit page, update blocks pending), Edit.tsx pending notice fallback. 27 new PHPUnit tests (235 total passing).
 - **Featured Image Backend** (2026-04-09) — Intervention Image v4 with Author/ImageService for upload (1200px), thumbnail (600px), WebP conversion, and cleanup. StoreArticleRequest/UpdateArticleRequest accept image uploads (max 2MB, jpg/png/webp). Author/ArticleService handles images in create/update/delete. Article model featuredImageUrl()/featuredImageThumbnailUrl() helpers. Controllers include image URLs in Inertia responses. 13 new PHPUnit tests (248 total passing).
 - **Featured Image Frontend** (2026-04-12) — ImageUpload component (Components/Article/) with drag-drop, preview via URL.createObjectURL, and remove. Create.tsx with forceFormData file upload. Edit.tsx with existing image display, remove option, _method PUT spoofing. ArticleCard thumbnail with hover:scale-105 effect, backwards compatible. Show.tsx full-size image between meta and body. Author dashboard 12x12 thumbnails with FileText placeholder. Admin Pending.tsx 24x24 thumbnails. Updated TypeScript types across Article, ArticleDetail, EditArticle, AuthorArticle, PendingArticle. Fixed APP_URL for correct storage URLs.
+- **Backend Dedup** (2026-04-21) — `Article::toCardArray()` helper used by Home/Articles/Bookmarks controllers (Bookmarks now exposes featured image URLs). `ImageService` decodes the upload once and clones for 1200px and 600px resize passes. Docblock added to `Admin/ArticleService` explaining the wrapper's purpose. 248 PHPUnit tests passing.

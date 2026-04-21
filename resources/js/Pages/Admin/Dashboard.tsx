@@ -2,6 +2,7 @@ import { Head } from '@inertiajs/react';
 import { FileText, Clock, CheckCircle, FilePen, User, PenTool } from 'lucide-react';
 import AdminLayout from '@/Layouts/AdminLayout';
 import StatCard from '@/Components/Admin/StatCard';
+import PageHeader from '@/Components/Global/PageHeader';
 import { type DashboardStats } from '@/types/admin';
 
 interface DashboardProps {
@@ -13,14 +14,7 @@ export default function Dashboard({ stats }: DashboardProps) {
         <AdminLayout>
             <Head title="Admin Dashboard" />
             <div>
-                {/* Page header */}
-                <div className="flex items-center gap-3 mb-8">
-                    <span className="flex-1 border-t border-rule" />
-                    <h1 className="text-xs uppercase tracking-widest text-ink-muted">
-                        Dashboard
-                    </h1>
-                    <span className="flex-1 border-t border-rule" />
-                </div>
+                <PageHeader label="Dashboard" />
 
                 {/* Articles section */}
                 <h2 className="text-xs uppercase tracking-widest text-ink-muted mb-4">

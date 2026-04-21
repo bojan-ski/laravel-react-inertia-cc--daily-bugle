@@ -1,5 +1,7 @@
 import { Head, Link, Form, usePage } from '@inertiajs/react';
 import AuthLayout from '@/Layouts/AuthLayout';
+import FormField from '@/Components/Form/FormField';
+import SubmitButton from '@/Components/Form/SubmitButton';
 import type { ForgotPasswordForm } from '@/types/form';
 import type { SharedProps } from '@/types/shared';
 
@@ -27,30 +29,21 @@ export default function ForgotPassword() {
             <Form<ForgotPasswordForm> action="/forgot-password" method="post">
                 {({ errors, processing }) => (
                     <>
-                        <div className="mb-6">
-                            <label htmlFor="email" className="text-xs uppercase tracking-widest text-ink-muted mb-1.5 block">
-                                Email Address
-                            </label>
-                            <input
-                                id="email"
-                                type="email"
-                                name="email"
-                                className="bg-cream border border-rule text-ink px-4 py-2.5 w-full text-sm focus:border-ink-muted focus:outline-none"
-                                autoComplete="email"
-                                autoFocus
-                            />
-                            {errors.email && (
-                                <p className="text-status-rejected text-sm mt-1">{errors.email}</p>
-                            )}
-                        </div>
+                        <FormField
+                            id="email"
+                            label="Email Address"
+                            type="email"
+                            autoComplete="email"
+                            autoFocus
+                            wrapperClassName="mb-6"
+                            error={errors.email}
+                        />
 
-                        <button
-                            type="submit"
-                            disabled={processing}
-                            className="w-full bg-masthead text-cream-light uppercase tracking-wide text-sm px-4 py-2.5 sm:px-6 sm:py-3 hover:bg-highlight transition disabled:opacity-50"
-                        >
-                            {processing ? 'Sending...' : 'Send Reset Link'}
-                        </button>
+                        <SubmitButton
+                            processing={processing}
+                            label="Send Reset Link"
+                            processingLabel="Sending..."
+                        />
 
                         <div className="mt-6 text-center">
                             <Link

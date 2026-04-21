@@ -4,6 +4,7 @@ import { Search } from 'lucide-react';
 import GuestLayout from '@/Layouts/GuestLayout';
 import ArticleCard from '@/Components/Articles/ArticleCard';
 import Pagination from '@/Components/Articles/Pagination';
+import PageHeader from '@/Components/Global/PageHeader';
 import type { Article } from '@/types/article';
 import type { PaginationLink } from '@/types/pagination';
 
@@ -69,19 +70,7 @@ export default function Index({ articles, filters }: ArticlesIndexProps) {
             <Head title="All Articles" />
             <section className="py-8 md:py-16">
                 <div className="max-w-7xl mx-auto px-4">
-                    {/* Section header */}
-                    <div className="text-center">
-                        <div className="flex items-center gap-4 max-w-xs mx-auto">
-                            <div className="flex-1 border-t border-rule" />
-                            <span className="text-sm uppercase tracking-widest text-ink-muted">
-                                All Articles
-                            </span>
-                            <div className="flex-1 border-t border-rule" />
-                        </div>
-                        <h2 className="font-serif-display text-2xl sm:text-3xl font-bold text-ink mt-4">
-                            The Full Archive
-                        </h2>
-                    </div>
+                    <PageHeader label="All Articles" title="The Full Archive" className="" />
 
                     {/* Search and sort bar */}
                     <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 mt-8">

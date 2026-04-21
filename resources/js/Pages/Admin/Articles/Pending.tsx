@@ -3,6 +3,7 @@ import { Head, router } from '@inertiajs/react';
 import { CheckCircle } from 'lucide-react';
 import AdminLayout from '@/Layouts/AdminLayout';
 import RejectArticleDialog from '@/Components/Admin/RejectArticleDialog';
+import PageHeader from '@/Components/Global/PageHeader';
 import { type PendingArticle } from '@/types/admin';
 
 interface PendingArticlesProps {
@@ -20,14 +21,7 @@ export default function Pending({ articles }: PendingArticlesProps) {
         <AdminLayout>
             <Head title="Pending Articles" />
             <div>
-                {/* Page header */}
-                <div className="flex items-center gap-3 mb-2">
-                    <span className="flex-1 border-t border-rule" />
-                    <h1 className="text-xs uppercase tracking-widest text-ink-muted">
-                        Pending Articles
-                    </h1>
-                    <span className="flex-1 border-t border-rule" />
-                </div>
+                <PageHeader label="Pending Articles" className="mb-2" />
                 <p className="text-sm text-ink-light text-center mb-8">
                     Articles Awaiting Review ({articles.length})
                 </p>

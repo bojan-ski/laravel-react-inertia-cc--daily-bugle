@@ -1,5 +1,8 @@
 import { Head, Form } from '@inertiajs/react';
 import AdminLayout from '@/Layouts/AdminLayout';
+import PageHeader from '@/Components/Global/PageHeader';
+import FormField from '@/Components/Form/FormField';
+import SubmitButton from '@/Components/Form/SubmitButton';
 import type { CreateAuthorForm } from '@/types/form';
 
 export default function Create() {
@@ -8,14 +11,7 @@ export default function Create() {
             <Head title="Create Author" />
 
             <div>
-                {/* Page header */}
-                <div className="flex items-center gap-3 mb-2">
-                    <span className="flex-1 border-t border-rule" />
-                    <h1 className="text-xs uppercase tracking-widest text-ink-muted">
-                        Create Author
-                    </h1>
-                    <span className="flex-1 border-t border-rule" />
-                </div>
+                <PageHeader label="Create Author" className="mb-2" />
 
                 <p className="text-sm text-ink-light font-serif-body italic text-center mb-8">
                     A random password will be generated and emailed to the author along with their login credentials.
@@ -25,46 +21,29 @@ export default function Create() {
                     <Form<CreateAuthorForm> action="/admin/authors" method="post">
                         {({ errors, processing }) => (
                             <>
-                                <div className="mb-4">
-                                    <label htmlFor="name" className="text-xs uppercase tracking-widest text-ink-muted mb-1.5 block">
-                                        Name
-                                    </label>
-                                    <input
-                                        id="name"
-                                        type="text"
-                                        name="name"
-                                        className="bg-cream border border-rule text-ink px-4 py-2.5 w-full text-sm focus:border-ink-muted focus:outline-none"
-                                        autoComplete="name"
-                                        autoFocus
-                                    />
-                                    {errors.name && (
-                                        <p className="text-status-rejected text-sm mt-1">{errors.name}</p>
-                                    )}
-                                </div>
+                                <FormField
+                                    id="name"
+                                    label="Name"
+                                    type="text"
+                                    autoComplete="name"
+                                    autoFocus
+                                    error={errors.name}
+                                />
 
-                                <div className="mb-6">
-                                    <label htmlFor="email" className="text-xs uppercase tracking-widest text-ink-muted mb-1.5 block">
-                                        Email Address
-                                    </label>
-                                    <input
-                                        id="email"
-                                        type="email"
-                                        name="email"
-                                        className="bg-cream border border-rule text-ink px-4 py-2.5 w-full text-sm focus:border-ink-muted focus:outline-none"
-                                        autoComplete="email"
-                                    />
-                                    {errors.email && (
-                                        <p className="text-status-rejected text-sm mt-1">{errors.email}</p>
-                                    )}
-                                </div>
+                                <FormField
+                                    id="email"
+                                    label="Email Address"
+                                    type="email"
+                                    autoComplete="email"
+                                    wrapperClassName="mb-6"
+                                    error={errors.email}
+                                />
 
-                                <button
-                                    type="submit"
-                                    disabled={processing}
-                                    className="w-full bg-masthead text-cream-light uppercase tracking-wide text-sm px-4 py-2.5 sm:px-6 sm:py-3 hover:bg-highlight transition disabled:opacity-50"
-                                >
-                                    {processing ? 'Creating Account...' : 'Create Author Account'}
-                                </button>
+                                <SubmitButton
+                                    processing={processing}
+                                    label="Create Author Account"
+                                    processingLabel="Creating Account..."
+                                />
                             </>
                         )}
                     </Form>
