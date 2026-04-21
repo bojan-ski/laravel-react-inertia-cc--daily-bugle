@@ -132,4 +132,28 @@ class Article extends Model
 
         return Storage::disk('public')->url($thumbnailPath);
     }
+
+    /**
+     * @return array{
+     *     title: string,
+     *     excerpt: ?string,
+     *     author: string,
+     *     date: string,
+     *     slug: string,
+     *     featuredImage: ?string,
+     *     featuredImageThumbnail: ?string
+     * }
+     */
+    public function toCardArray(): array
+    {
+        return [
+            'title' => $this->title,
+            'excerpt' => $this->excerpt,
+            'author' => $this->author->name,
+            'date' => $this->published_at->format('F j, Y'),
+            'slug' => $this->slug,
+            'featuredImage' => $this->featuredImageUrl(),
+            'featuredImageThumbnail' => $this->featuredImageThumbnailUrl(),
+        ];
+    }
 }

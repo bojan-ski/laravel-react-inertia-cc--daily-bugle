@@ -15,13 +15,17 @@ class ImageService
         $filename = Str::uuid().'.webp';
         $path = "{$directory}/{$filename}";
 
-        $image = Image::decode($file)
-            ->scaleDown(width: 1200)
+        $decoded = Image::decode($file);
+
+        $full = (clone $decoded)->scaleDown(width: 1200)
             ->encodeUsingFormat(Format::WEBP, quality: 80);
 
-        Storage::disk('public')->put($path, (string) $image);
+        Storage::disk('public')->put($path, (string) $full);
 
-        $this->storeThumbnail($file, $directory, $filename);
+        $thumbnail = (clone $decoded)->scaleDown(width: 600)
+            ->encodeUsingFormat(Format::WEBP, quality: 70);
+
+        Storage::disk('public')->put("{$directory}/thumbnails/{$filename}", (string) $thumbnail);
 
         return $path;
     }
@@ -39,14 +43,5 @@ class ImageService
         if ($thumbnailPath !== $path) {
             Storage::disk('public')->delete($thumbnailPath);
         }
-    }
-
-    private function storeThumbnail(UploadedFile $file, string $directory, string $filename): void
-    {
-        $thumbnail = Image::decode($file)
-            ->scaleDown(width: 600)
-            ->encodeUsingFormat(Format::WEBP, quality: 70);
-
-        Storage::disk('public')->put("{$directory}/thumbnails/{$filename}", (string) $thumbnail);
     }
 }

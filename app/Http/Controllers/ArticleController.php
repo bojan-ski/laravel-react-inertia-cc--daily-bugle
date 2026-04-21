@@ -25,15 +25,7 @@ class ArticleController extends Controller
             )
             ->paginate(12)
             ->withQueryString()
-            ->through(fn (Article $article) => [
-                'title' => $article->title,
-                'excerpt' => $article->excerpt,
-                'author' => $article->author->name,
-                'date' => $article->published_at->format('F j, Y'),
-                'slug' => $article->slug,
-                'featuredImage' => $article->featuredImageUrl(),
-                'featuredImageThumbnail' => $article->featuredImageThumbnailUrl(),
-            ]);
+            ->through(fn (Article $article) => $article->toCardArray());
 
         return Inertia::render('Articles/Index', [
             'articles' => $articles,
