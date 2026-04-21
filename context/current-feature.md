@@ -2,23 +2,15 @@
 
 ## Status
 
-In Progress — Frontend Refactor
+<!-- Not Started | In Progress | Complete -->
 
 ## Goals
 
-Deduplicate frontend code found by refactor-scanner:
-- `PageHeader` component — rule+label pattern in 7 pages
-- `FormField` component — label+input+error pattern across auth + admin pages
-- `SubmitButton` component — primary form button across 5 pages
-- `ContentPageLayout` component — About + Legal pages shell
-- `ArticleFormFields` component — shared between Author Create/Edit
-- `DashboardLayout` layout — extract, make AdminLayout/AuthorLayout thin wrappers
-- `DialogShell` component — shared modal scaffold for ConfirmDialog + RejectArticleDialog
+<!-- Bullet points of what success looks like -->
 
 ## Notes
 
-- `*Props` interfaces remain inline in their page/component files (user convention)
-- SectionDivider label extension and inline interface move (scanner findings #12 and #5) deferred — not in this pass
+<!-- Additional context, constraints, or details from spec -->
 
 ## History
 
@@ -46,3 +38,4 @@ Deduplicate frontend code found by refactor-scanner:
 - **Featured Image Backend** (2026-04-09) — Intervention Image v4 with Author/ImageService for upload (1200px), thumbnail (600px), WebP conversion, and cleanup. StoreArticleRequest/UpdateArticleRequest accept image uploads (max 2MB, jpg/png/webp). Author/ArticleService handles images in create/update/delete. Article model featuredImageUrl()/featuredImageThumbnailUrl() helpers. Controllers include image URLs in Inertia responses. 13 new PHPUnit tests (248 total passing).
 - **Featured Image Frontend** (2026-04-12) — ImageUpload component (Components/Article/) with drag-drop, preview via URL.createObjectURL, and remove. Create.tsx with forceFormData file upload. Edit.tsx with existing image display, remove option, _method PUT spoofing. ArticleCard thumbnail with hover:scale-105 effect, backwards compatible. Show.tsx full-size image between meta and body. Author dashboard 12x12 thumbnails with FileText placeholder. Admin Pending.tsx 24x24 thumbnails. Updated TypeScript types across Article, ArticleDetail, EditArticle, AuthorArticle, PendingArticle. Fixed APP_URL for correct storage URLs.
 - **Backend Dedup** (2026-04-21) — `Article::toCardArray()` helper used by Home/Articles/Bookmarks controllers (Bookmarks now exposes featured image URLs). `ImageService` decodes the upload once and clones for 1200px and 600px resize passes. Docblock added to `Admin/ArticleService` explaining the wrapper's purpose. 248 PHPUnit tests passing.
+- **Frontend Dedup** (2026-04-21) — `Components/Global/PageHeader` (rule+label, optional serif title/subtitle) used in 7 pages. `Components/Global/ContentPageLayout` wraps About + Privacy + Terms. `Components/Global/DialogShell` (Escape/focus/backdrop scaffold) backs ConfirmDialog + RejectArticleDialog. `Components/Form/FormField` + `SubmitButton` used across Login, Register, ForgotPassword, ResetPassword, Admin/Authors/Create. `Components/Article/ArticleFormFields` shared between Author Create + Edit. `Layouts/DashboardLayout` extracted; AdminLayout + AuthorLayout reduced to thin wrappers. 248 PHPUnit tests passing, frontend build succeeds.
