@@ -16,15 +16,7 @@ class HomeController extends Controller
                 ->latest('published_at')
                 ->take(6)
                 ->get()
-                ->map(fn (Article $article) => [
-                    'title' => $article->title,
-                    'excerpt' => $article->excerpt,
-                    'author' => $article->author->name,
-                    'date' => $article->published_at->format('F j, Y'),
-                    'slug' => $article->slug,
-                    'featuredImage' => $article->featuredImageUrl(),
-                    'featuredImageThumbnail' => $article->featuredImageThumbnailUrl(),
-                ]),
+                ->map(fn (Article $article) => $article->toCardArray()),
         ]);
     }
 }

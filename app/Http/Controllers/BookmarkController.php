@@ -33,13 +33,7 @@ class BookmarkController extends Controller
             ->published()
             ->latest('bookmarks.created_at')
             ->get()
-            ->map(fn (Article $article) => [
-                'title' => $article->title,
-                'excerpt' => $article->excerpt,
-                'author' => $article->author->name,
-                'date' => $article->published_at->format('F j, Y'),
-                'slug' => $article->slug,
-            ]);
+            ->map(fn (Article $article) => $article->toCardArray());
 
         return Inertia::render('Bookmarks/Index', [
             'bookmarks' => $bookmarks,

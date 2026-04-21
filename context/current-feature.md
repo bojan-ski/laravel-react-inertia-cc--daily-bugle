@@ -2,11 +2,19 @@
 
 ## Status
 
-Not Started
+In Progress — Backend Refactor
 
 ## Goals
 
+Deduplicate backend code found by refactor-scanner:
+- `Article::toCardArray()` helper used by Home/Articles/Bookmarks controllers
+- `ImageService` — decode uploaded file once instead of twice (keep both sizes)
+- Docblock on `Admin/ArticleService` explaining why the wrapper exists
+
 ## Notes
+
+- Inline validation in `Admin/ArticleController::reject` left as-is (user decision — single rule, low value to extract)
+- `abort_unless($author->role === UserRole::Author, 404)` guard in `Admin/AuthorController` and `isPending()` guard in `Admin/ArticleController` left inline (user decision — small, localized)
 
 ## History
 
